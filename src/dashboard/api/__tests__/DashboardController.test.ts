@@ -19,7 +19,7 @@ describe(
 
             "returns dashboard view",
 
-            () => {
+            async () => {
 
 
                 const registry =
@@ -68,9 +68,7 @@ describe(
 
 
 
-                const dashboard =
-
-                    controller.getDashboard();
+                const dashboard = await controller.getDashboard();
 
 
 
@@ -101,3 +99,5 @@ describe(
     }
 
 );
+
+

@@ -1,4 +1,4 @@
-﻿import type { ArchitectureContext } from "../model/ArchitectureContext.js";
+import type { ArchitectureContext } from "../model/ArchitectureContext.js";
 import type { PipelineStage } from "./PipelineStage.js";
 
 import { ContextStage } from "./stages/ContextStage.js";
@@ -11,41 +11,109 @@ import { MetricsStage } from "./stages/MetricsStage.js";
 import { RuleStage } from "./stages/RuleStage.js";
 import { ReportStage } from "./stages/ReportStage.js";
 
+import { ArchitectureContextCache } from "../cache/ArchitectureContextCache.js";
+
+
 export class ArchitecturePipeline {
 
-    private readonly stages: PipelineStage[] = [
-        new ContextStage(),
-        new ScannerStage(),
-        new SourceLoaderStage(),
-        new ParserStage(),
-        new GraphStage(),
-        new DependencyStage(),
-        new MetricsStage(),
-        new RuleStage(),
-        new ReportStage()
-    ];
 
-    public async run(
-        context: ArchitectureContext
-    ): Promise<ArchitectureContext> {
+private readonly cache =
+    new ArchitectureContextCache();
 
-        context.completedStages = [];
 
-        let current = context;
 
-        for (const stage of this.stages) {
+private readonly stages: PipelineStage[] = [
 
-            current = await stage.execute(current);
+    new ContextStage(),
 
-            current.completedStages = [
-                ...(current.completedStages ?? []),
-                stage.name
-            ];
+    new ScannerStage(),
+
+    new SourceLoaderStage(),
+
+    new ParserStage(),
+
+    new GraphStage(),
+
+    new DependencyStage(),
+
+    new MetricsStage(),
+
+    new RuleStage(),
+
+    new ReportStage()
+
+];
+
+
+
+public async run(
+    context: ArchitectureContext
+):
+    Promise<ArchitectureContext> {
+
+
+    if (context.root) {
+
+        const cached =
+            this.cache.get(
+                context.root
+            );
+
+
+        if (cached) {
+
+            return cached;
 
         }
 
-        return current;
+    }
+
+
+
+    context.completedStages = [];
+
+
+    let current =
+        context;
+
+
+
+    for (const stage of this.stages) {
+
+
+        current =
+            await stage.execute(
+                current
+            );
+
+
+        current.completedStages = [
+
+            ...(current.completedStages ?? []),
+
+            stage.name
+
+        ];
 
     }
 
+
+
+    if (context.root) {
+
+        this.cache.set(
+            context.root,
+            current
+        );
+
+    }
+
+
+
+    return current;
+
+
 }
+
+}
+

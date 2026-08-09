@@ -1,4 +1,3 @@
-import { AllowedCompositionPatterns } from "../../models/AllowedCompositionPatterns.js";
 import { AllowedCompositionRoots } from "../../models/AllowedCompositionRoots.js";
 
 import { CompositionKind } from "./CompositionKind.js";
@@ -43,3 +42,6 @@ export class CompositionClassifier{
     }
 
 }
+
+
+

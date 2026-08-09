@@ -1,3 +1,5 @@
+import type { GalaxyVisualizationRuntime } from "../../visualization/galaxy/GalaxyVisualizationRuntime.js";
+import type { AckiosUniverseRuntime } from "../../visualization/universe/kernel/AckiosUniverseRuntime.js";
 import type { IServiceModule } from "./IServiceModule.js";
 
 import type { ServiceContainer } from "../ServiceContainer.js";
@@ -5,10 +7,12 @@ import { Logger } from "../Logger.js";
 import type { ArchitectureGraphProvider } from "../../architecture/ArchitectureGraphProvider.js";
 import type { HealthEngine } from "../../health/HealthEngine.js";
 import type { BrainSystem } from "../../brain/integration/BrainSystem.js";
-import type { CognitiveRuntime } from "../../brain/cognition/runtime/CognitiveRuntime.js";
 import type { ProjectIntelligenceEngine } from "../../intelligence/ProjectIntelligenceEngine.js";
+import type { IntelligenceSnapshotService } from "../../intelligence/snapshot/IntelligenceSnapshotService.js";
+import type { Toolkit } from "../../Toolkit.js";
 
 import { DashboardBuilder } from "../../dashboard/core/DashboardBuilder.js";
+import { Workspace } from "../../workspace/Workspace.js";
 
 import { DashboardService } from "../../dashboard/core/DashboardService.js";
 
@@ -103,7 +107,52 @@ export class DashboardModule implements IServiceModule {
         logger.info("Dashboard intelligence initialized");
 
 
-        const cognitiveRuntime =
+    const toolkit =
+
+        container.resolve<Toolkit>(
+
+            "toolkit"
+
+        );
+
+
+        
+const workspace =
+
+    container.resolve<Workspace>(
+
+        "workspace"
+
+    );
+
+const intelligenceSnapshot =
+
+    container.resolve<IntelligenceSnapshotService>(
+
+        "intelligenceSnapshot"
+
+    );
+
+
+    const galaxyVisualization =
+
+    container.resolve<GalaxyVisualizationRuntime>(
+
+        "galaxyVisualization"
+
+    );
+
+
+const universeRuntime =
+
+    container.resolve<AckiosUniverseRuntime>(
+
+        "universeRuntime"
+
+    );
+
+
+const cognitiveRuntime =
 
             container.resolve<BrainSystem>(
 
@@ -128,9 +177,18 @@ export class DashboardModule implements IServiceModule {
 
                     cognitiveRuntime,
 
-                    projectIntelligence
+                    projectIntelligence,
 
-                );
+                intelligenceSnapshot,
+
+                galaxyVisualization,
+
+                universeRuntime,
+
+                toolkit,
+
+                workspace
+);
 
 
 
@@ -154,6 +212,36 @@ export class DashboardModule implements IServiceModule {
 
 
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

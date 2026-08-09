@@ -1,4 +1,5 @@
 import type { PublicationEngine } from "../core/PublicationEngine.js";
+import type { PublicationCredential } from "../config/PublicationCredential.js";
 
 import { PublicationSelector } from "./PublicationSelector.js";
 
@@ -114,7 +115,7 @@ export class PublicationWizard {
 
         credentials:
 
-            any[]
+            PublicationCredential[]
 
 
     ){
@@ -227,3 +228,5 @@ export class PublicationWizard {
 
 
 }
+
+

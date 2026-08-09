@@ -11,7 +11,7 @@ function Test-WorkflowBackupFiles {
         -Include "*.bak","*.backup","*.before*" `
         -ErrorAction SilentlyContinue |
         Where-Object {
-            $_.FullName -notmatch "\\dist\\"
+            $_.FullName -notmatch "\\(dist|node_modules|release-package|_archive|\.work|guardian)\\"
         }
 
 
@@ -47,6 +47,8 @@ function Test-WorkflowBackupFiles {
     return $violations
 
 }
+
+
 
 
 

@@ -1,63 +1,49 @@
 import type { DashboardService } from "../core/DashboardService.js";
 
-
-
 export class DashboardController {
 
+public constructor(
+
+    private readonly dashboard:
+
+        DashboardService
+
+){}
 
 
-    public constructor(
+public async getDashboard(){
 
-        private readonly dashboard:
+    const widgets = [];
 
-            DashboardService
+    for (const widget of this.dashboard.widgets()) {
 
-    ){}
+        const data =
+            await widget.getData();
 
+        widgets.push({
 
+            id:
 
+                widget.id,
 
+            title:
 
-    public getDashboard(){
+                widget.title,
 
+            data
 
-        return {
-
-
-            widgets:
-
-                this.dashboard.widgets()
-
-                    .map(
-
-                        widget => ({
-
-
-                            id:
-
-                                widget.id,
-
-
-                            title:
-
-                                widget.title,
-
-
-                            data:
-
-                                widget.getData()
-
-
-                        })
-
-                    )
-
-
-        };
-
+        });
 
     }
 
+    return {
+
+        widgets
+
+    };
 
 }
+
+}
+
 

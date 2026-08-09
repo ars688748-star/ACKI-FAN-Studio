@@ -1,6 +1,5 @@
 import { PublicationPluginRegistry } from "../PublicationPluginRegistry.js";
 
-import { PublicationPluginLoader } from "../PublicationPluginLoader.js";
 
 import { GitLabPublicationPlugin } from "../examples/GitLabPublicationPlugin.js";
 
@@ -15,7 +14,8 @@ export class PublicationPluginRuntime {
 
     private readonly externalLoader =
 
-        new ExternalPublicationPluginLoader();
+    new ExternalPublicationPluginLoader();
+
 
 
 
@@ -49,23 +49,7 @@ export class PublicationPluginRuntime {
     public async initialize():
 
         Promise<void> {
-
-
-
-        const loader =
-
-            new PublicationPluginLoader(
-
-                this.registry
-
-            );
-
-
-
-
-
-
-    }
+}
 
 
 
@@ -147,6 +131,10 @@ export class PublicationPluginRuntime {
 
 
 }
+
+
+
+
 
 
 

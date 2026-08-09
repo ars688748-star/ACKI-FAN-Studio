@@ -65,7 +65,7 @@ describe(
 
                     widgets.length
 
-                ).toBe(6);
+                ).toBe(13);
 
 
                 expect(
@@ -108,5 +108,6 @@ describe(
 
     }
 );
+
 
 

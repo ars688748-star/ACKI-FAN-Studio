@@ -1,23 +1,28 @@
-﻿import { ReasoningEngine } from "../../brain/reasoning/ReasoningEngine.js";
-
+import { ReasoningAPI } from "../../brain/api/ReasoningAPI.js";
 import { ExplainableRecommendation } from "./ExplainableRecommendation.js";
 
 export class ExplainableRecommendationEngine {
 
-    private readonly reasoning = new ReasoningEngine();
+private readonly reasoning =
+new ReasoningAPI();
 
-    public recommend(
-        text: string
-    ): ExplainableRecommendation {
 
-        return {
+public recommend(
+text:
+string
+):
+ExplainableRecommendation {
 
-            recommendation: text,
+return {
 
-            reasoning: this.reasoning.explain(text)
+recommendation:
+text,
 
-        };
+reasoning:
+this.reasoning.explain(text)
 
-    }
+};
+
+}
 
 }

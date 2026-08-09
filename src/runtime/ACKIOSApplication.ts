@@ -2,40 +2,55 @@ import { ACKIOSKernel } from "../kernel/ACKIOSKernel.js";
 import { ACKIOSKernelBuilder } from "../kernel/ACKIOSKernelBuilder.js";
 import { ACKIOSRuntime } from "./ACKIOSRuntime.js";
 
+import { DesktopRuntimeHost } from "../desktop/DesktopRuntimeHost.js";
+
+
 export class ACKIOSApplication {
 
-    public readonly kernel: ACKIOSKernel =
-        new ACKIOSKernelBuilder().build();
 
-    public get runtime(): ACKIOSRuntime {
+public readonly kernel: ACKIOSKernel =
+    new ACKIOSKernelBuilder().build();
 
-        return this.kernel.getRuntime();
 
-    }
+public readonly desktop: DesktopRuntimeHost =
+    new DesktopRuntimeHost(
+        this.kernel.getRuntime()
+    );
 
-    public initialize() {
 
-        return this.kernel.initialize();
+public get runtime(): ACKIOSRuntime {
 
-    }
-
-    public start() {
-
-        return this.kernel.start();
-
-    }
-
-    public stop() {
-
-        return this.kernel.stop();
-
-    }
-
-    public dispose() {
-
-        return this.kernel.dispose();
-
-    }
+    return this.kernel.getRuntime();
 
 }
 
+
+public initialize() {
+
+    return this.desktop.initialize();
+
+}
+
+
+public start() {
+
+    return this.desktop.start();
+
+}
+
+
+public stop() {
+
+    return this.desktop.stop();
+
+}
+
+
+public dispose() {
+
+    return this.kernel.dispose();
+
+}
+
+
+}

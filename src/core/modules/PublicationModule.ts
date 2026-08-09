@@ -8,6 +8,7 @@ import { PublicationCenter } from "../../publication/services/PublicationCenter.
 
 import { PublicationEngine } from "../../publication/core/PublicationEngine.js";
 import { PublicationRegistryFactory } from "../../publication/core/PublicationRegistryFactory.js";
+import { PublicationPlatformRegistry } from "../../publication/core/PublicationPlatformRegistry.js";
 
 import { PublicationSelector } from "../../publication/session/PublicationSelector.js";
 import { PublicationWizard } from "../../publication/session/PublicationWizard.js";
@@ -28,7 +29,7 @@ import { PublicationPluginAdapter } from "../../publication/plugins/PublicationP
 
 export class PublicationModule implements IServiceModule, IInitializableModule {
 
-    private registry!: any;
+    private registry!: PublicationPlatformRegistry;
 
 
     private pluginRuntime!: PublicationPluginRuntime;
@@ -267,6 +268,7 @@ export class PublicationModule implements IServiceModule, IInitializableModule {
     }
 
 }
+
 
 
 

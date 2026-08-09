@@ -31,7 +31,14 @@ export class GalaxySceneRuntime {
 
 
 
-    public render():
+    public getScene(): GalaxyScene | undefined {
+
+    return this.scene;
+
+}
+
+
+public render():
         GalaxyVisualScene | undefined {
 
 
@@ -62,5 +69,7 @@ export class GalaxySceneRuntime {
 
 
 }
+
+
 
 

@@ -39,7 +39,7 @@ export class GitLabPublicationPlugin implements PublicationPlugin {
 
             async connect(
 
-                config:
+                _config:
 
                     unknown
 
@@ -100,3 +100,4 @@ export class GitLabPublicationPlugin implements PublicationPlugin {
 
 
 }
+

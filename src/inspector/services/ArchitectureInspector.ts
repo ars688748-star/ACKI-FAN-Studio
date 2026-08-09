@@ -54,8 +54,7 @@ export class ArchitectureInspector {
 
         };
 
-
-        const scan =
+    const scan =
             await this.scanner.scan({
 
                 root:"src",
@@ -74,18 +73,14 @@ export class ArchitectureInspector {
 
             });
 
-
-        result.files =
+    result.files =
             scan.files.length;
 
+    await this.runtime.analyze(result);
 
-        await this.runtime.analyze(result);
+    await this.services.analyze(result);
 
-
-        await this.services.analyze(result);
-
-
-        await this.directNew.analyze(
+    await this.directNew.analyze(
 
             scan.files,
 
@@ -93,8 +88,7 @@ export class ArchitectureInspector {
 
         );
 
-
-        await this.providers.execute({
+    await this.providers.execute({
 
             result,
 
@@ -102,8 +96,7 @@ export class ArchitectureInspector {
 
         });
 
-
-        await this.rules.execute({
+    await this.rules.execute({
 
             result,
 
@@ -115,9 +108,12 @@ export class ArchitectureInspector {
         result.violationNews =
             result.violationsList.length;
 
-
-        return result;
+    return result;
 
     }
 
 }
+
+
+
+

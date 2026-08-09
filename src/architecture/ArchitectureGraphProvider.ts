@@ -1,8 +1,7 @@
 import type { ArchitectureGraph } from "./graph/ArchitectureGraph.js";
+import type { ArchitectureContext } from "./model/ArchitectureContext.js";
 
 import { ArchitecturePipeline } from "./pipeline/ArchitecturePipeline.js";
-
-
 export class ArchitectureGraphProvider {
 
     public constructor(
@@ -13,7 +12,17 @@ export class ArchitectureGraphProvider {
     ) {}
 
 
-    public async getGraph(
+    
+public async getContext(
+    root: string
+): Promise<ArchitectureContext> {
+
+    return await this.pipeline.run({
+        root
+    });
+
+}
+public async getGraph(
         root: string
     ): Promise<ArchitectureGraph> {
 
@@ -38,3 +47,9 @@ export class ArchitectureGraphProvider {
     }
 
 }
+
+
+
+
+
+

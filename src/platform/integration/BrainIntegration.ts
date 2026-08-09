@@ -1,6 +1,5 @@
-import { BrainRuntimeBridge } from "../../brain/integration/BrainRuntimeBridge.js";
-import { BrainRuntimeBuilder } from "../../brain/runtime/host/BrainRuntimeBuilder.js";
-import { CognitiveRuntimeFactory } from "../../brain/cognition/factory/CognitiveRuntimeFactory.js";
+import type { BrainRuntimeContract } from "../../brain/contracts/BrainRuntimeContract.js";
+import { BrainRuntimeFactory } from "../../brain/contracts/BrainRuntimeFactory.js";
 
 export class BrainIntegration {
 
@@ -8,20 +7,14 @@ export class BrainIntegration {
 
         return new BrainIntegration(
 
-            new BrainRuntimeBridge(
-
-                new BrainRuntimeBuilder().build(),
-
-                CognitiveRuntimeFactory.create()
-
-            )
+            BrainRuntimeFactory.create()
 
         );
 
     }
 
     public constructor(
-        private readonly bridge: BrainRuntimeBridge
+        private readonly bridge: BrainRuntimeContract
     ) {}
 
     public async initialize(): Promise<void> {
@@ -41,3 +34,7 @@ export class BrainIntegration {
     }
 
 }
+
+
+
+

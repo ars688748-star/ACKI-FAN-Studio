@@ -421,5 +421,33 @@ export class GalaxyVisualizationRuntime {
 
     }
 
+
+public getCurrentFrame():
+
+    GalaxyRenderContext | undefined {
+
+
+    const scene =
+
+        this.sceneRuntime.getScene();
+
+
+
+    if (!scene) {
+
+        return undefined;
+
+    }
+
+
+
+    return this.renderFrame(
+
+        scene
+
+    );
+
+
 }
 
+}

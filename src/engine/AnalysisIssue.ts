@@ -1,4 +1,4 @@
-﻿export type IssueSeverity =
+export type IssueSeverity =
     | "info"
     | "warning"
     | "error";
@@ -11,7 +11,8 @@ export type IssueCategory =
     | "dependencies"
     | "typescript"
     | "security"
-    | "quality";
+    | "quality"
+| "architecture";
 
 export interface AnalysisIssue {
 
@@ -25,4 +26,11 @@ export interface AnalysisIssue {
 
     description: string;
 
+source?: string;
+
+target?: string;
+
 }
+
+
+

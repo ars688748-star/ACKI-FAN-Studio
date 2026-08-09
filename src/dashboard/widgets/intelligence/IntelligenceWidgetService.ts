@@ -1,36 +1,108 @@
-import type { ProjectIntelligenceEngine } from "../../../intelligence/ProjectIntelligenceEngine.js";
+import type { IntelligenceSnapshotService } from "../../../intelligence/snapshot/IntelligenceSnapshotService.js";
+import type { Workspace } from "../../../workspace/Workspace.js";
 
 
 export class IntelligenceWidgetService {
 
 
-    public constructor(
-        private readonly intelligence: ProjectIntelligenceEngine
-    ){}
+public constructor(
+
+    private readonly intelligence: IntelligenceSnapshotService,
+
+    private readonly workspace: Workspace
+
+){}
 
 
 
-    public getWidget(){
+public async getWidget(){
 
 
-        return {
+    let state;
 
-            runtime:
-                "active",
+try {
+
+state = this.workspace.getState();
+
+}
+catch {
+
+return undefined;
+
+}
+
+const snapshot =
+
+await this.intelligence.analyze(
+
+    state.project.root
+
+);
 
 
-            engine:
-                "ProjectIntelligenceEngine",
+const report = snapshot.report;
 
 
-            status:
-                "ready"
+
+    return {
+
+        runtime:
+
+            "active",
 
 
-        };
+        engine:
+
+            "ProjectIntelligenceEngine",
 
 
-    }
+        status:
+
+            "ready",
+
+
+        workspace:
+
+            state.project,
+
+
+        summary:
+
+            report.summary,
+
+
+        architecture:
+
+            report.architecture,
+
+
+        dependencies:
+
+            report.dependencies,
+
+
+        technologies:
+
+            report.technologies,
+
+
+        risks:
+
+            report.risks
+
+    };
 
 
 }
+
+}
+
+
+
+
+
+
+
+
+
+

@@ -6,6 +6,7 @@ import { BrainModule } from "../BrainModule.js";
 import { IntelligenceModule } from "../IntelligenceModule.js";
 import { AdaptationModule } from "../AdaptationModule.js";
 import { FirstRunRuntimeModule } from "../FirstRunRuntimeModule.js";
+import { VisualizationModule } from "../VisualizationModule.js";
 
 export class ACKIOSModuleRegistryBuilder {
 
@@ -16,6 +17,7 @@ export class ACKIOSModuleRegistryBuilder {
             new ArchitectureModule(),
             new BrainModule(),
             new IntelligenceModule(),
+        new VisualizationModule(),
             new AdaptationModule(),
             new FirstRunRuntimeModule()
         ];
@@ -23,3 +25,4 @@ export class ACKIOSModuleRegistryBuilder {
     }
 
 }
+

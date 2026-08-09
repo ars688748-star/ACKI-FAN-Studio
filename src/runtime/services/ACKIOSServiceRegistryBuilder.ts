@@ -9,12 +9,16 @@ import { BrainSystemBuilder } from "../../brain/integration/BrainSystemBuilder.j
 import { ArchitectureAnalysisEngine } from "../../architecture/ArchitectureAnalysisEngine.js";
 import { ArchitectureGraphProvider } from "../../architecture/ArchitectureGraphProvider.js";
 import { GalaxyArchitectureProviderBridge } from "../../visualization/GalaxyArchitectureProviderBridge.js";
+import { GalaxyVisualizationRuntime } from "../../visualization/galaxy/GalaxyVisualizationRuntime.js";
+import { AckiosUniverseRuntime } from "../../visualization/universe/kernel/AckiosUniverseRuntime.js";
 import { PlatformManager } from "../../platform/PlatformManager.js";
 import { ProjectIntelligenceBuilder } from "../../intelligence/ProjectIntelligenceBuilder.js";
+import { IntelligenceSnapshotService } from "../../intelligence/snapshot/IntelligenceSnapshotService.js";
+import { JsonSnapshotStore } from "../../intelligence/snapshot/JsonSnapshotStore.js";
+import type { ProjectIntelligenceEngine } from "../../intelligence/ProjectIntelligenceEngine.js";
 
 import { IServiceModule } from "../../core/modules/IServiceModule.js";
 import { ACKIOSServiceModuleRegistryBuilder } from "./ACKIOSServiceModuleRegistryBuilder.js";
-import { IInitializableModule } from "../../core/modules/IInitializableModule.js";
 import { PluginManager } from "../../plugins/manager/PluginManager.js";
 import { PluginExplorerService } from "../../plugins/explorer/PluginExplorerService.js";
 import { DashboardController } from "../../dashboard/api/DashboardController.js";
@@ -84,6 +88,25 @@ export class ACKIOSServiceRegistryBuilder {
             new ProjectIntelligenceBuilder().build()
         );
 
+
+    context.services.register(
+
+        "intelligenceSnapshot",
+
+        new IntelligenceSnapshotService(
+
+            context.services.resolve<ProjectIntelligenceEngine>(
+
+                "projectIntelligence"
+
+            ),
+
+            new JsonSnapshotStore()
+
+        )
+
+    );
+
         context.services.register(
             "architectureEngine",
             new ArchitectureAnalysisEngine()
@@ -93,19 +116,31 @@ export class ACKIOSServiceRegistryBuilder {
             "architectureGraphProvider",
             new ArchitectureGraphProvider()
         );
-
-        context.services.register(
-            "galaxyArchitectureBridge",
-            new GalaxyArchitectureProviderBridge()
-        );
-
-        context.services.registerFactory(
-            "platformManager",
-            () => new PlatformManager()
-        );
+    context.services.register(
+        "galaxyArchitectureBridge",
+        new GalaxyArchitectureProviderBridge()
+    );
 
 
-        const activeModules =
+    context.services.register(
+        "galaxyVisualization",
+        new GalaxyVisualizationRuntime()
+    );
+
+
+    context.services.register(
+        "universeRuntime",
+        new AckiosUniverseRuntime()
+    );
+
+
+    context.services.registerFactory(
+        "platformManager",
+        () => new PlatformManager()
+    );
+
+
+    const activeModules =
 
             modules.length > 0
 
@@ -135,6 +170,19 @@ export class ACKIOSServiceRegistryBuilder {
     }
 
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
