@@ -1,6 +1,14 @@
 function Get-AckiWorkflowState {
 
-    return Load-WorkflowState
+    $state = Load-WorkflowState
+
+    $git = Get-GitSummary
+
+    $state.Branch = $git.Branch
+    $state.Commit = $git.Commit
+    $state.RepositoryClean = $git.Clean
+
+    return $state
 
 }
 
