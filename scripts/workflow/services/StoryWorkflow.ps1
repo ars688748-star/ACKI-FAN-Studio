@@ -2,9 +2,11 @@ function Advance-AckiStory {
 
     $state = Get-AckiWorkflowState
 
+    Test-Story $state.CurrentStory | Out-Null
+
     Set-StoryStatus `
         -StoryId $state.CurrentStory `
-        -Status "Completed"
+        -Status "Completed" | Out-Null
 
     $state = Update-AckiWorkflowState {
 
