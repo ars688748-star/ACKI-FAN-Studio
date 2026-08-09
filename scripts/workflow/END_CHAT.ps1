@@ -165,7 +165,7 @@ $steps += Invoke-Step "Git Commit" {
 
     $state = Get-AckiWorkflowState
 
-    Invoke-GitCommit -Message ("workflow: epic {0} story {1}" -f $state.CurrentEpic,$state.CurrentStory)
+    Invoke-GitCommit -Message ("workflow: epic {0} story {1}" -f $state.CurrentEpic,$completedStory)
 
 } -ContinueOnError
 
