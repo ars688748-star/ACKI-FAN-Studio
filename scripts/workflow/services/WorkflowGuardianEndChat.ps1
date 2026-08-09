@@ -6,6 +6,7 @@ function Invoke-GuardianEndChat {
     Write-Host "[ Guardian ] Preparing publication snapshot..." -ForegroundColor Cyan
     Write-Host ""
 
-    node "$PSScriptRoot\..\..\dist\bin\acki.js" publish
+    node "$PSScriptRoot\..\..\..\dist\bin\acki.js" publish
 
 }
+
