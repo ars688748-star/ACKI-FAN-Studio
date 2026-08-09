@@ -2,6 +2,10 @@ function Get-GitSummary {
 
     $status = Get-GitStatus
 
+    $classification =
+        Get-RepositoryChangeClassification `
+            -GitStatus $status
+
     $tracked =
         @(
             $status.Files |
@@ -18,6 +22,34 @@ function Get-GitSummary {
             }
         )
 
+    $developerChanges =
+        @($classification.DeveloperChanges)
+
+    $workflowChanges =
+        @($classification.WorkflowChanges)
+
+    $unknownChanges =
+        @($classification.UnknownChanges)
+
+    $gitClean =
+        (
+            $tracked.Count -eq 0 -and
+            $untracked.Count -eq 0
+        )
+
+    $repositoryReviewRequired =
+        (
+            $developerChanges.Count -gt 0 -or
+            $unknownChanges.Count -gt 0
+        )
+
+    $systemChangesOnly =
+        (
+            $workflowChanges.Count -gt 0 -and
+            $developerChanges.Count -eq 0 -and
+            $unknownChanges.Count -eq 0
+        )
+
     [PSCustomObject]@{
 
         Branch = (git branch --show-current).Trim()
@@ -28,12 +60,30 @@ function Get-GitSummary {
 
         UntrackedFiles = $untracked.Count
 
-        Clean = ($tracked.Count -eq 0)
+        DeveloperChanges = $developerChanges.Count
+
+        WorkflowChanges = $workflowChanges.Count
+
+        UnknownChanges = $unknownChanges.Count
+
+        DeveloperChangeFiles = $developerChanges
+
+        WorkflowChangeFiles = $workflowChanges
+
+        UnknownChangeFiles = $unknownChanges
+
+        GitClean = $gitClean
+
+        Clean = $gitClean
+
+        SystemChangesOnly = $systemChangesOnly
+
+        RepositoryReviewRequired = $repositoryReviewRequired
 
         ReadyToRelease = (
-            $tracked.Count -eq 0
+            $gitClean -and
+            -not $repositoryReviewRequired
         )
 
     }
-
 }

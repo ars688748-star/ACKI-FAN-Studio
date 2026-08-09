@@ -10,16 +10,37 @@ Register-WorkflowRule $registration
 
 function Invoke-WorkflowRepositoryRule {
 
-    $gitStatus = git status --porcelain
+    $gitStatus = Get-GitStatus
 
-    if([string]::IsNullOrWhiteSpace(($gitStatus -join ""))){
+    $classification =
+        Get-RepositoryChangeClassification `
+            -GitStatus $gitStatus
 
-        return (New-WorkflowRuleResult `
+    if (
+        $classification.DeveloperCount -eq 0 -and
+        $classification.UnknownCount -eq 0
+    ) {
+
+        $result = New-WorkflowRuleResult `
             -Rule "Repository" `
             -Status "HEALTHY" `
             -Decision "Continue Workflow" `
-            -Priority "LOW")
+            -Priority "LOW"
 
+        if ($classification.WorkflowCount -gt 0) {
+
+            $result.Warnings += (
+                "Repository contains workflow-generated changes: " +
+                $classification.WorkflowCount
+            )
+
+            $result.Recommendations += (
+                "Workflow-generated repository artifacts are eligible " +
+                "for system handling."
+            )
+        }
+
+        return $result
     }
 
     $result = New-WorkflowRuleResult `
@@ -28,9 +49,26 @@ function Invoke-WorkflowRepositoryRule {
         -Decision "Review Repository" `
         -Priority "HIGH"
 
-    $result.Warnings += "Repository contains uncommitted changes."
-    $result.Recommendations += "Review git status before continuing."
+    if ($classification.DeveloperCount -gt 0) {
+
+        $result.Warnings += (
+            "Repository contains developer changes: " +
+            $classification.DeveloperCount
+        )
+
+    }
+
+    if ($classification.UnknownCount -gt 0) {
+
+        $result.Warnings += (
+            "Repository contains unknown changes: " +
+            $classification.UnknownCount
+        )
+
+    }
+
+    $result.Recommendations += `
+        "Review repository changes before continuing."
 
     return $result
-
 }
