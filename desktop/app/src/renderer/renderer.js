@@ -134,7 +134,7 @@ async function loadRecentProjects(){
             <div class="recent-project-card">
 
                 <h3>
-                    📁 ${project.name ?? project.path.split("\\").pop()}
+                    СЂСџвЂњРѓ ${project.name ?? project.path.split("\\").pop()}
                 </h3>
 
                 <p>
@@ -187,8 +187,6 @@ async function renderCurrent(){
 
         EditorSession.restore();
 
-        await WorkspaceController.initialize();
-
         ProjectTree.setTree(
             WorkspaceState.getTree()
         );
@@ -203,6 +201,12 @@ async function renderCurrent(){
     await views.mount(
         router.current()
     );
+
+    if(router.current() === "workspace"){
+
+        await WorkspaceController.initialize();
+
+    }
 
     wireWorkspace();
     wireTree();
@@ -250,7 +254,7 @@ async function loadWorkspace(path){
         await listWorkspace(path);
 
     const tree =
-        TreeBuilder.build(files);
+        TreeBuilder.build(files,path);
 
     ProjectTree.setTree(tree);
 
@@ -262,10 +266,73 @@ async function loadWorkspace(path){
 
 }
 
+
+async function refreshWorkspaceChrome(){
+
+    if(router.current() !== "workspace"){
+        return;
+    }
+
+    const {
+        EditorTabs
+    } = await import(
+        "./workspace/EditorTabs.js"
+    );
+
+    const tabs =
+        workspace.querySelector(
+            ".editor-tabs"
+        );
+
+    if(tabs){
+
+        const parent =
+            tabs.parentElement;
+
+        const renderedTabs =
+            new EditorTabs().render();
+
+        const wrapper =
+            document.createElement("div");
+
+        wrapper.innerHTML =
+            renderedTabs.trim();
+
+        const nextTabs =
+            wrapper.firstElementChild;
+
+        if(nextTabs){
+
+            tabs.replaceWith(
+                nextTabs
+            );
+
+        }
+
+    }
+
+    const editorFile =
+        workspace.querySelector(
+            ".editor-file"
+        );
+
+    if(editorFile){
+
+        editorFile.textContent =
+            EditorSession.getActive()
+                ? EditorSession
+                    .getActive()
+                    .split(/[\\/]/)
+                    .pop()
+                : "No file selected";
+
+    }
+
+}
 document.addEventListener(
     "workspace-refresh",
     ()=>{
-        renderCurrent();
+        refreshWorkspaceChrome();
     }
 );
 
@@ -314,6 +381,13 @@ document.addEventListener("keydown", async event=>{
     }
 
 });
+
+
+
+
+
+
+
 
 
 

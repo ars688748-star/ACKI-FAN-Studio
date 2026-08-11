@@ -4,37 +4,49 @@ export class EditorTabs{
 
     render(){
 
+        const active =
+            EditorSession.getActive();
+
         return `
+            <div class="editor-tabs">
+                ${EditorSession.getTabs().map(tab=>{
 
-<div class="editor-tabs">
+                    const isActive =
+                        tab.path === active;
 
-${EditorSession.getTabs().map(tab=>`
+                    return `
+                        <button
+                            type="button"
+                            class="editor-tab${isActive ? " active" : ""}"
+                            data-path="${tab.path}"
+                            draggable="false"
+                            aria-selected="${isActive ? "true" : "false"}">
 
-<button
-class="editor-tab${tab.path===EditorSession.getActive() ? " active" : ""}"
-data-path="${tab.path}">
+                            <span
+                                class="editor-tab-label"
+                                data-drag-handle="true">
 
-${tab.name}${tab.dirty ? " ●" : ""}
+                                ${tab.name}${tab.dirty ? " •" : ""}
 
-<span
-class="editor-tab-close"
-data-close="${tab.path}">
+                            </span>
 
-×
+                            <span
+                                class="editor-tab-close"
+                                data-close="${tab.path}"
+                                title="Close">
 
-</span>
+                                ×
 
-</button>
+                            </span>
 
-`).join("")}
+                        </button>
+                    `;
 
-</div>
-
-`;
+                }).join("")}
+            </div>
+        `;
 
     }
 
 }
-
-
 

@@ -123,6 +123,51 @@ export class EditorSession{
     }
 
 
+    static move(path,targetPath,before){
+
+        if(!path || !targetPath || path===targetPath){
+            return;
+        }
+
+        const fromIndex =
+            this.tabs.findIndex(
+                tab=>tab.path===path
+            );
+
+        const targetIndex =
+            this.tabs.findIndex(
+                tab=>tab.path===targetPath
+            );
+
+        if(fromIndex < 0 || targetIndex < 0){
+            return;
+        }
+
+        const [tab] =
+            this.tabs.splice(
+                fromIndex,
+                1
+            );
+
+        const newTargetIndex =
+            this.tabs.findIndex(
+                item=>item.path===targetPath
+            );
+
+        const insertIndex =
+            before
+                ? newTargetIndex
+                : newTargetIndex + 1;
+
+        this.tabs.splice(
+            insertIndex,
+            0,
+            tab
+        );
+
+        this.sync();
+
+    }
     static setActive(path){
 
         this.active = path ?? "";
