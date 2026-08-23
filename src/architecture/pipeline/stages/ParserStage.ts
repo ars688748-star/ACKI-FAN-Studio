@@ -1,4 +1,4 @@
-﻿import type { ArchitectureContext } from "../../model/ArchitectureContext.js";
+import type { ArchitectureContext } from "../../model/ArchitectureContext.js";
 import type { PipelineStage } from "../PipelineStage.js";
 
 import { ArchitectureParser } from "../../parser/ArchitectureParser.js";
@@ -19,7 +19,8 @@ export class ParserStage implements PipelineStage {
             context.model =
                 this.parser.parse(
                     [...context.sources],
-                    [...(context.availableFiles ?? [])]
+                    [...(context.availableFiles ?? [])],
+                    [...(context.nodes ?? [])]
                 );
 
         }

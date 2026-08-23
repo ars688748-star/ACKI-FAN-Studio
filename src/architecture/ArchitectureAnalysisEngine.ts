@@ -1,4 +1,4 @@
-﻿import type { ArchitectureReport } from "./model/ArchitectureReport.js";
+import type { ArchitectureReport } from "./model/ArchitectureReport.js";
 
 import { ArchitecturePipeline } from "./pipeline/ArchitecturePipeline.js";
 
@@ -6,8 +6,7 @@ export class ArchitectureAnalysisEngine {
 
     public constructor(
 
-        private readonly pipeline =
-            new ArchitecturePipeline()
+        private readonly pipeline: ArchitecturePipeline
 
     ) {}
 

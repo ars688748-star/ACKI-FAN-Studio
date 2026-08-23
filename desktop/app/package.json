@@ -7,17 +7,52 @@
   "scripts": {
     "dev": "electron-vite dev",
     "build": "electron-vite build",
+    "package": "electron-builder --win nsis",
     "preview": "electron-vite preview"
   },
   "dependencies": {
     "@ackios/core": "file:../../packages/core",
-    "electron": "^43.2.0",
     "monaco-editor": "^0.56.0"
   },
   "devDependencies": {
     "@types/node": "^26.1.2",
+    "electron-builder": "^26.15.3",
     "electron-vite": "^5.0.0",
     "typescript": "^7.0.2",
-    "vite": "^7.3.6"
-  }
+    "vite": "^7.3.6",
+    "electron": "^43.2.0"
+  },
+  "build": {
+    "appId": "com.ackios.desktop",
+    "productName": "ACKIOS",
+    "artifactName": "ACKIOS-${version}-win-${arch}.${ext}",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "out/**/*",
+      "package.json"
+    ],
+    "asar": true,
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "ACKIOS",
+      "perMachine": false
+    }
+  },
+  "description": "ACKIOS intelligent development platform",
+  "author": "ACKIOS"
 }

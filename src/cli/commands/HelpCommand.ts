@@ -22,7 +22,8 @@ export class HelpCommand implements Command {
         console.log("  intelligence    Run intelligence analysis");
         console.log("  report          Generate report");
         console.log("  version         Show CLI version");
-        console.log("  help            Show this help");
+        console.log("  publish         Prepare and publish release");
+    console.log("  help            Show this help");
         console.log("");
 
         return 0;

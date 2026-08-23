@@ -5,6 +5,10 @@ import { HealthEngine } from "../../health/HealthEngine.js";
 
 import { HealthEngineUniverseAdapter } from "../../visualization/universe/bridge/intelligence/sources/HealthEngineUniverseAdapter.js";
 
+import { AckiosUniverseRuntime } from "../../visualization/universe/kernel/AckiosUniverseRuntime.js";
+
+import type { ProjectIntelligenceEngine } from "../../intelligence/ProjectIntelligenceEngine.js";
+
 
 export class UniverseModule implements IServiceModule {
 
@@ -25,14 +29,42 @@ export class UniverseModule implements IServiceModule {
             );
 
 
+        const healthAdapter =
+
+            new HealthEngineUniverseAdapter(
+
+                healthEngine
+
+            );
+
 
         container.register(
 
             "universeHealthAdapter",
 
-            new HealthEngineUniverseAdapter(
+            healthAdapter
 
-                healthEngine
+        );
+
+
+        const projectIntelligence =
+
+            container.resolve<ProjectIntelligenceEngine>(
+
+                "projectIntelligence"
+
+            );
+
+
+        container.register(
+
+            "universeRuntime",
+
+            new AckiosUniverseRuntime(
+
+                projectIntelligence,
+
+                healthAdapter
 
             )
 

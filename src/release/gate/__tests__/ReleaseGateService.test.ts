@@ -1,55 +1,69 @@
 import { describe, expect, test } from "vitest";
 
-import { ReleaseGateFactory } from "../ReleaseGateFactory.js";
+import { ReleaseGateService } from "../ReleaseGateService.js";
+import { ReleaseGateEngine } from "../ReleaseGateEngine.js";
 
+import type {
+    ReleaseProcessRunner,
+    ReleaseRuntime
+} from "../ReleaseGateEngine.js";
 
+import { RuntimeState } from "../../../runtime/lifecycle/RuntimeState.js";
 
 describe(
-
     "ReleaseGateService",
-
     () => {
 
-
         test(
-
             "creates release decision",
+            async () => {
 
-            () => {
+                const processRunner:
+                    ReleaseProcessRunner = {
 
+                    async run() {
+                        return 0;
+                    }
+
+                };
+
+                const runtime:
+                    ReleaseRuntime = {
+
+                    getStatus() {
+
+                        return {
+                            state:
+                                RuntimeState.Running
+                        };
+
+                    }
+
+                };
 
                 const service =
+                    new ReleaseGateService(
 
-                    ReleaseGateFactory.create();
+                        new ReleaseGateEngine(
+                            processRunner,
+                            runtime
+                        )
 
-
+                    );
 
                 const report =
-
-                    service.validate();
-
-
+                    await service.validate();
 
                 expect(
-
                     report.checks.length
-
-                ).toBeGreaterThan(0);
-
-
+                ).toBe(4);
 
                 expect(
-
                     report.ready
-
                 ).toBe(true);
 
-
             }
-
         );
 
-
     }
-
 );

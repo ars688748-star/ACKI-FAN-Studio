@@ -1,12 +1,11 @@
 import type { ArchitectureGraph } from "../architecture/graph/ArchitectureGraph.js";
-import { ArchitectureGraphProvider } from "../architecture/ArchitectureGraphProvider.js";
+import type { ArchitectureGraphProvider } from "../architecture/ArchitectureGraphProvider.js";
 
 
 export class GalaxyArchitectureProviderBridge {
 
     public constructor(
-        private readonly provider =
-            new ArchitectureGraphProvider()
+        private readonly provider: ArchitectureGraphProvider
     ) {}
 
 

@@ -1,16 +1,35 @@
-import { readdirSync, statSync } from "node:fs";
+﻿import { readdirSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
 
-import { ProjectStructure } from "./architecture/index.js";
+import type { ProjectStructure } from "./architecture/index.js";
+import type { IStructureScanner } from "./IStructureScanner.js";
 
-export class StructureScanner {
+export class StructureScanner
+implements IStructureScanner {
 
-    scan(root: string): ProjectStructure {
+    private readonly ignoredDirectories =
+        new Set([
+            "node_modules",
+            ".git",
+            ".work",
+            "dist",
+            "out",
+            "release-package"
+        ]);
+
+    scan(
+        root: string
+    ): ProjectStructure {
 
         const directories: string[] = [];
         const files: string[] = [];
 
-        this.walk(root, root, directories, files);
+        this.walk(
+            root,
+            root,
+            directories,
+            files
+        );
 
         return {
             directories,
@@ -28,21 +47,53 @@ export class StructureScanner {
 
         for (const entry of readdirSync(current)) {
 
-            const full = join(current, entry);
+            const full =
+                join(
+                    current,
+                    entry
+                );
 
-            const relativePath = relative(root, full).replace(/\\/g, "/");
+            const relativePath =
+                relative(
+                    root,
+                    full
+                ).replace(
+                    /\\/g,
+                    "/"
+                );
 
-            const stat = statSync(full);
+            const stat =
+                statSync(full);
 
             if (stat.isDirectory()) {
 
-                directories.push(relativePath);
+                if (
+                    this.ignoredDirectories.has(
+                        entry
+                    )
+                ) {
 
-                this.walk(root, full, directories, files);
+                    continue;
 
-            } else {
+                }
 
-                files.push(relativePath);
+                directories.push(
+                    relativePath
+                );
+
+                this.walk(
+                    root,
+                    full,
+                    directories,
+                    files
+                );
+
+            }
+            else {
+
+                files.push(
+                    relativePath
+                );
 
             }
 

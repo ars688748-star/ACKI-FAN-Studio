@@ -1,11 +1,12 @@
-﻿import { defineConfig } from "vitest/config";
+import { defineConfig } from "vitest/config";
 
 export default defineConfig({
 
     test: {
 
         include: [
-            "src/**/*.test.ts"
+            "src/**/*.test.ts",
+            "desktop/app/src/renderer/views/UniverseView.project-switch.test.js"
         ],
 
         exclude: [
@@ -15,4 +16,4 @@ export default defineConfig({
 
     }
 
-});
+});// U1.6.55 TEST

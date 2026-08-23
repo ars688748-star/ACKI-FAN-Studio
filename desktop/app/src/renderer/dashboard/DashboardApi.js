@@ -15,7 +15,7 @@ export async function getDashboardState(){
 
         memory: "Ready",
 
-        galaxy: "Ready",
+        universe: "Ready",
 
         brain
 

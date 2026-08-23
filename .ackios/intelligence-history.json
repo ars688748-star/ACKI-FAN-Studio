@@ -31705,5 +31705,4451 @@
         ]
       }
     }
+  },
+  {
+    "id": "1f6606a1-24f3-46a2-b713-def8db2d56c7",
+    "createdAt": "2026-08-09T17:46:09.899Z",
+    "projectRoot": "D:\\ACKIOS",
+    "report": {
+      "summary": {
+        "overallScore": 98,
+        "technologies": 2,
+        "dependencies": 11,
+        "risks": 1,
+        "architecture": "Monorepo"
+      },
+      "technologies": [
+        {
+          "name": "TypeScript",
+          "category": "language",
+          "detected": true
+        },
+        {
+          "name": "Node.js",
+          "category": "runtime",
+          "detected": true
+        }
+      ],
+      "architecture": {
+        "architecture": "Monorepo",
+        "layers": [
+          "Presentation",
+          "Application",
+          "Domain",
+          "Infrastructure",
+          "Testing"
+        ],
+        "hasTests": true,
+        "hasLint": true,
+        "hasFormatter": false,
+        "score": 100,
+        "recommendations": [
+          {
+            "severity": "info",
+            "message": "Formatter configuration not found."
+          }
+        ]
+      },
+      "dependencies": {
+        "dependencies": [
+          {
+            "name": "chalk",
+            "version": "^5.3.0",
+            "type": "dependency"
+          },
+          {
+            "name": "commander",
+            "version": "^12.1.0",
+            "type": "dependency"
+          },
+          {
+            "name": "@eslint/js",
+            "version": "^10.0.1",
+            "type": "devDependency"
+          },
+          {
+            "name": "@types/node",
+            "version": "^22.10.2",
+            "type": "devDependency"
+          },
+          {
+            "name": "eslint",
+            "version": "^10.6.0",
+            "type": "devDependency"
+          },
+          {
+            "name": "globals",
+            "version": "^17.7.0",
+            "type": "devDependency"
+          },
+          {
+            "name": "tsx",
+            "version": "^4.19.2",
+            "type": "devDependency"
+          },
+          {
+            "name": "typedoc",
+            "version": "^0.28.20",
+            "type": "devDependency"
+          },
+          {
+            "name": "typescript",
+            "version": "^5.7.2",
+            "type": "devDependency"
+          },
+          {
+            "name": "typescript-eslint",
+            "version": "^8.63.0",
+            "type": "devDependency"
+          },
+          {
+            "name": "vitest",
+            "version": "^4.1.10",
+            "type": "devDependency"
+          }
+        ],
+        "total": 11
+      },
+      "risks": {
+        "score": 95,
+        "risks": [
+          {
+            "id": "formatter",
+            "title": "Formatter Missing",
+            "description": "Code formatter configuration was not found.",
+            "level": "Low"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "06c053ef-4ef2-433a-b184-79963ab14bc5",
+    "createdAt": "2026-08-09T17:46:17.576Z",
+    "projectRoot": "D:\\ACKIOS",
+    "report": {
+      "summary": {
+        "overallScore": 98,
+        "technologies": 2,
+        "dependencies": 11,
+        "risks": 1,
+        "architecture": "Monorepo"
+      },
+      "technologies": [
+        {
+          "name": "TypeScript",
+          "category": "language",
+          "detected": true
+        },
+        {
+          "name": "Node.js",
+          "category": "runtime",
+          "detected": true
+        }
+      ],
+      "architecture": {
+        "architecture": "Monorepo",
+        "layers": [
+          "Presentation",
+          "Application",
+          "Domain",
+          "Infrastructure",
+          "Testing"
+        ],
+        "hasTests": true,
+        "hasLint": true,
+        "hasFormatter": false,
+        "score": 100,
+        "recommendations": [
+          {
+            "severity": "info",
+            "message": "Formatter configuration not found."
+          }
+        ]
+      },
+      "dependencies": {
+        "dependencies": [
+          {
+            "name": "chalk",
+            "version": "^5.3.0",
+            "type": "dependency"
+          },
+          {
+            "name": "commander",
+            "version": "^12.1.0",
+            "type": "dependency"
+          },
+          {
+            "name": "@eslint/js",
+            "version": "^10.0.1",
+            "type": "devDependency"
+          },
+          {
+            "name": "@types/node",
+            "version": "^22.10.2",
+            "type": "devDependency"
+          },
+          {
+            "name": "eslint",
+            "version": "^10.6.0",
+            "type": "devDependency"
+          },
+          {
+            "name": "globals",
+            "version": "^17.7.0",
+            "type": "devDependency"
+          },
+          {
+            "name": "tsx",
+            "version": "^4.19.2",
+            "type": "devDependency"
+          },
+          {
+            "name": "typedoc",
+            "version": "^0.28.20",
+            "type": "devDependency"
+          },
+          {
+            "name": "typescript",
+            "version": "^5.7.2",
+            "type": "devDependency"
+          },
+          {
+            "name": "typescript-eslint",
+            "version": "^8.63.0",
+            "type": "devDependency"
+          },
+          {
+            "name": "vitest",
+            "version": "^4.1.10",
+            "type": "devDependency"
+          }
+        ],
+        "total": 11
+      },
+      "risks": {
+        "score": 95,
+        "risks": [
+          {
+            "id": "formatter",
+            "title": "Formatter Missing",
+            "description": "Code formatter configuration was not found.",
+            "level": "Low"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "87cd86a4-2fa1-42cb-b3d8-ebdaae0477ab",
+    "createdAt": "2026-08-09T17:46:26.186Z",
+    "projectRoot": "D:\\ACKIOS",
+    "report": {
+      "summary": {
+        "overallScore": 98,
+        "technologies": 2,
+        "dependencies": 11,
+        "risks": 1,
+        "architecture": "Monorepo"
+      },
+      "technologies": [
+        {
+          "name": "TypeScript",
+          "category": "language",
+          "detected": true
+        },
+        {
+          "name": "Node.js",
+          "category": "runtime",
+          "detected": true
+        }
+      ],
+      "architecture": {
+        "architecture": "Monorepo",
+        "layers": [
+          "Presentation",
+          "Application",
+          "Domain",
+          "Infrastructure",
+          "Testing"
+        ],
+        "hasTests": true,
+        "hasLint": true,
+        "hasFormatter": false,
+        "score": 100,
+        "recommendations": [
+          {
+            "severity": "info",
+            "message": "Formatter configuration not found."
+          }
+        ]
+      },
+      "dependencies": {
+        "dependencies": [
+          {
+            "name": "chalk",
+            "version": "^5.3.0",
+            "type": "dependency"
+          },
+          {
+            "name": "commander",
+            "version": "^12.1.0",
+            "type": "dependency"
+          },
+          {
+            "name": "@eslint/js",
+            "version": "^10.0.1",
+            "type": "devDependency"
+          },
+          {
+            "name": "@types/node",
+            "version": "^22.10.2",
+            "type": "devDependency"
+          },
+          {
+            "name": "eslint",
+            "version": "^10.6.0",
+            "type": "devDependency"
+          },
+          {
+            "name": "globals",
+            "version": "^17.7.0",
+            "type": "devDependency"
+          },
+          {
+            "name": "tsx",
+            "version": "^4.19.2",
+            "type": "devDependency"
+          },
+          {
+            "name": "typedoc",
+            "version": "^0.28.20",
+            "type": "devDependency"
+          },
+          {
+            "name": "typescript",
+            "version": "^5.7.2",
+            "type": "devDependency"
+          },
+          {
+            "name": "typescript-eslint",
+            "version": "^8.63.0",
+            "type": "devDependency"
+          },
+          {
+            "name": "vitest",
+            "version": "^4.1.10",
+            "type": "devDependency"
+          }
+        ],
+        "total": 11
+      },
+      "risks": {
+        "score": 95,
+        "risks": [
+          {
+            "id": "formatter",
+            "title": "Formatter Missing",
+            "description": "Code formatter configuration was not found.",
+            "level": "Low"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "7c241efe-a144-4b47-9054-f7b764850168",
+    "createdAt": "2026-08-09T17:46:33.636Z",
+    "projectRoot": "D:\\ACKIOS",
+    "report": {
+      "summary": {
+        "overallScore": 98,
+        "technologies": 2,
+        "dependencies": 11,
+        "risks": 1,
+        "architecture": "Monorepo"
+      },
+      "technologies": [
+        {
+          "name": "TypeScript",
+          "category": "language",
+          "detected": true
+        },
+        {
+          "name": "Node.js",
+          "category": "runtime",
+          "detected": true
+        }
+      ],
+      "architecture": {
+        "architecture": "Monorepo",
+        "layers": [
+          "Presentation",
+          "Application",
+          "Domain",
+          "Infrastructure",
+          "Testing"
+        ],
+        "hasTests": true,
+        "hasLint": true,
+        "hasFormatter": false,
+        "score": 100,
+        "recommendations": [
+          {
+            "severity": "info",
+            "message": "Formatter configuration not found."
+          }
+        ]
+      },
+      "dependencies": {
+        "dependencies": [
+          {
+            "name": "chalk",
+            "version": "^5.3.0",
+            "type": "dependency"
+          },
+          {
+            "name": "commander",
+            "version": "^12.1.0",
+            "type": "dependency"
+          },
+          {
+            "name": "@eslint/js",
+            "version": "^10.0.1",
+            "type": "devDependency"
+          },
+          {
+            "name": "@types/node",
+            "version": "^22.10.2",
+            "type": "devDependency"
+          },
+          {
+            "name": "eslint",
+            "version": "^10.6.0",
+            "type": "devDependency"
+          },
+          {
+            "name": "globals",
+            "version": "^17.7.0",
+            "type": "devDependency"
+          },
+          {
+            "name": "tsx",
+            "version": "^4.19.2",
+            "type": "devDependency"
+          },
+          {
+            "name": "typedoc",
+            "version": "^0.28.20",
+            "type": "devDependency"
+          },
+          {
+            "name": "typescript",
+            "version": "^5.7.2",
+            "type": "devDependency"
+          },
+          {
+            "name": "typescript-eslint",
+            "version": "^8.63.0",
+            "type": "devDependency"
+          },
+          {
+            "name": "vitest",
+            "version": "^4.1.10",
+            "type": "devDependency"
+          }
+        ],
+        "total": 11
+      },
+      "risks": {
+        "score": 95,
+        "risks": [
+          {
+            "id": "formatter",
+            "title": "Formatter Missing",
+            "description": "Code formatter configuration was not found.",
+            "level": "Low"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "2a2cbb03-79bf-4394-9a7e-56208dc5b8ac",
+    "createdAt": "2026-08-09T18:01:12.623Z",
+    "projectRoot": "D:\\ACKIOS",
+    "report": {
+      "summary": {
+        "overallScore": 98,
+        "technologies": 2,
+        "dependencies": 11,
+        "risks": 1,
+        "architecture": "Monorepo"
+      },
+      "technologies": [
+        {
+          "name": "TypeScript",
+          "category": "language",
+          "detected": true
+        },
+        {
+          "name": "Node.js",
+          "category": "runtime",
+          "detected": true
+        }
+      ],
+      "architecture": {
+        "architecture": "Monorepo",
+        "layers": [
+          "Presentation",
+          "Application",
+          "Domain",
+          "Infrastructure",
+          "Testing"
+        ],
+        "hasTests": true,
+        "hasLint": true,
+        "hasFormatter": false,
+        "score": 100,
+        "recommendations": [
+          {
+            "severity": "info",
+            "message": "Formatter configuration not found."
+          }
+        ]
+      },
+      "dependencies": {
+        "dependencies": [
+          {
+            "name": "chalk",
+            "version": "^5.3.0",
+            "type": "dependency"
+          },
+          {
+            "name": "commander",
+            "version": "^12.1.0",
+            "type": "dependency"
+          },
+          {
+            "name": "@eslint/js",
+            "version": "^10.0.1",
+            "type": "devDependency"
+          },
+          {
+            "name": "@types/node",
+            "version": "^22.10.2",
+            "type": "devDependency"
+          },
+          {
+            "name": "eslint",
+            "version": "^10.6.0",
+            "type": "devDependency"
+          },
+          {
+            "name": "globals",
+            "version": "^17.7.0",
+            "type": "devDependency"
+          },
+          {
+            "name": "tsx",
+            "version": "^4.19.2",
+            "type": "devDependency"
+          },
+          {
+            "name": "typedoc",
+            "version": "^0.28.20",
+            "type": "devDependency"
+          },
+          {
+            "name": "typescript",
+            "version": "^5.7.2",
+            "type": "devDependency"
+          },
+          {
+            "name": "typescript-eslint",
+            "version": "^8.63.0",
+            "type": "devDependency"
+          },
+          {
+            "name": "vitest",
+            "version": "^4.1.10",
+            "type": "devDependency"
+          }
+        ],
+        "total": 11
+      },
+      "risks": {
+        "score": 95,
+        "risks": [
+          {
+            "id": "formatter",
+            "title": "Formatter Missing",
+            "description": "Code formatter configuration was not found.",
+            "level": "Low"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "72d63d56-4029-40bd-8586-7d6fcd652eb2",
+    "createdAt": "2026-08-09T18:01:20.310Z",
+    "projectRoot": "D:\\ACKIOS",
+    "report": {
+      "summary": {
+        "overallScore": 98,
+        "technologies": 2,
+        "dependencies": 11,
+        "risks": 1,
+        "architecture": "Monorepo"
+      },
+      "technologies": [
+        {
+          "name": "TypeScript",
+          "category": "language",
+          "detected": true
+        },
+        {
+          "name": "Node.js",
+          "category": "runtime",
+          "detected": true
+        }
+      ],
+      "architecture": {
+        "architecture": "Monorepo",
+        "layers": [
+          "Presentation",
+          "Application",
+          "Domain",
+          "Infrastructure",
+          "Testing"
+        ],
+        "hasTests": true,
+        "hasLint": true,
+        "hasFormatter": false,
+        "score": 100,
+        "recommendations": [
+          {
+            "severity": "info",
+            "message": "Formatter configuration not found."
+          }
+        ]
+      },
+      "dependencies": {
+        "dependencies": [
+          {
+            "name": "chalk",
+            "version": "^5.3.0",
+            "type": "dependency"
+          },
+          {
+            "name": "commander",
+            "version": "^12.1.0",
+            "type": "dependency"
+          },
+          {
+            "name": "@eslint/js",
+            "version": "^10.0.1",
+            "type": "devDependency"
+          },
+          {
+            "name": "@types/node",
+            "version": "^22.10.2",
+            "type": "devDependency"
+          },
+          {
+            "name": "eslint",
+            "version": "^10.6.0",
+            "type": "devDependency"
+          },
+          {
+            "name": "globals",
+            "version": "^17.7.0",
+            "type": "devDependency"
+          },
+          {
+            "name": "tsx",
+            "version": "^4.19.2",
+            "type": "devDependency"
+          },
+          {
+            "name": "typedoc",
+            "version": "^0.28.20",
+            "type": "devDependency"
+          },
+          {
+            "name": "typescript",
+            "version": "^5.7.2",
+            "type": "devDependency"
+          },
+          {
+            "name": "typescript-eslint",
+            "version": "^8.63.0",
+            "type": "devDependency"
+          },
+          {
+            "name": "vitest",
+            "version": "^4.1.10",
+            "type": "devDependency"
+          }
+        ],
+        "total": 11
+      },
+      "risks": {
+        "score": 95,
+        "risks": [
+          {
+            "id": "formatter",
+            "title": "Formatter Missing",
+            "description": "Code formatter configuration was not found.",
+            "level": "Low"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "78aeeeef-df36-4d34-9e19-17bbf4f034bd",
+    "createdAt": "2026-08-09T18:34:33.814Z",
+    "projectRoot": "D:\\ACKIOS",
+    "report": {
+      "summary": {
+        "overallScore": 98,
+        "technologies": 2,
+        "dependencies": 11,
+        "risks": 1,
+        "architecture": "Monorepo"
+      },
+      "technologies": [
+        {
+          "name": "TypeScript",
+          "category": "language",
+          "detected": true
+        },
+        {
+          "name": "Node.js",
+          "category": "runtime",
+          "detected": true
+        }
+      ],
+      "architecture": {
+        "architecture": "Monorepo",
+        "layers": [
+          "Presentation",
+          "Application",
+          "Domain",
+          "Infrastructure",
+          "Testing"
+        ],
+        "hasTests": true,
+        "hasLint": true,
+        "hasFormatter": false,
+        "score": 100,
+        "recommendations": [
+          {
+            "severity": "info",
+            "message": "Formatter configuration not found."
+          }
+        ]
+      },
+      "dependencies": {
+        "dependencies": [
+          {
+            "name": "chalk",
+            "version": "^5.3.0",
+            "type": "dependency"
+          },
+          {
+            "name": "commander",
+            "version": "^12.1.0",
+            "type": "dependency"
+          },
+          {
+            "name": "@eslint/js",
+            "version": "^10.0.1",
+            "type": "devDependency"
+          },
+          {
+            "name": "@types/node",
+            "version": "^22.10.2",
+            "type": "devDependency"
+          },
+          {
+            "name": "eslint",
+            "version": "^10.6.0",
+            "type": "devDependency"
+          },
+          {
+            "name": "globals",
+            "version": "^17.7.0",
+            "type": "devDependency"
+          },
+          {
+            "name": "tsx",
+            "version": "^4.19.2",
+            "type": "devDependency"
+          },
+          {
+            "name": "typedoc",
+            "version": "^0.28.20",
+            "type": "devDependency"
+          },
+          {
+            "name": "typescript",
+            "version": "^5.7.2",
+            "type": "devDependency"
+          },
+          {
+            "name": "typescript-eslint",
+            "version": "^8.63.0",
+            "type": "devDependency"
+          },
+          {
+            "name": "vitest",
+            "version": "^4.1.10",
+            "type": "devDependency"
+          }
+        ],
+        "total": 11
+      },
+      "risks": {
+        "score": 95,
+        "risks": [
+          {
+            "id": "formatter",
+            "title": "Formatter Missing",
+            "description": "Code formatter configuration was not found.",
+            "level": "Low"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "94aa95eb-91b1-43d2-8f96-ed6e1b579a4d",
+    "createdAt": "2026-08-09T18:34:41.076Z",
+    "projectRoot": "D:\\ACKIOS",
+    "report": {
+      "summary": {
+        "overallScore": 98,
+        "technologies": 2,
+        "dependencies": 11,
+        "risks": 1,
+        "architecture": "Monorepo"
+      },
+      "technologies": [
+        {
+          "name": "TypeScript",
+          "category": "language",
+          "detected": true
+        },
+        {
+          "name": "Node.js",
+          "category": "runtime",
+          "detected": true
+        }
+      ],
+      "architecture": {
+        "architecture": "Monorepo",
+        "layers": [
+          "Presentation",
+          "Application",
+          "Domain",
+          "Infrastructure",
+          "Testing"
+        ],
+        "hasTests": true,
+        "hasLint": true,
+        "hasFormatter": false,
+        "score": 100,
+        "recommendations": [
+          {
+            "severity": "info",
+            "message": "Formatter configuration not found."
+          }
+        ]
+      },
+      "dependencies": {
+        "dependencies": [
+          {
+            "name": "chalk",
+            "version": "^5.3.0",
+            "type": "dependency"
+          },
+          {
+            "name": "commander",
+            "version": "^12.1.0",
+            "type": "dependency"
+          },
+          {
+            "name": "@eslint/js",
+            "version": "^10.0.1",
+            "type": "devDependency"
+          },
+          {
+            "name": "@types/node",
+            "version": "^22.10.2",
+            "type": "devDependency"
+          },
+          {
+            "name": "eslint",
+            "version": "^10.6.0",
+            "type": "devDependency"
+          },
+          {
+            "name": "globals",
+            "version": "^17.7.0",
+            "type": "devDependency"
+          },
+          {
+            "name": "tsx",
+            "version": "^4.19.2",
+            "type": "devDependency"
+          },
+          {
+            "name": "typedoc",
+            "version": "^0.28.20",
+            "type": "devDependency"
+          },
+          {
+            "name": "typescript",
+            "version": "^5.7.2",
+            "type": "devDependency"
+          },
+          {
+            "name": "typescript-eslint",
+            "version": "^8.63.0",
+            "type": "devDependency"
+          },
+          {
+            "name": "vitest",
+            "version": "^4.1.10",
+            "type": "devDependency"
+          }
+        ],
+        "total": 11
+      },
+      "risks": {
+        "score": 95,
+        "risks": [
+          {
+            "id": "formatter",
+            "title": "Formatter Missing",
+            "description": "Code formatter configuration was not found.",
+            "level": "Low"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "ab61ff81-a0b6-4e22-8e45-67505efd1132",
+    "createdAt": "2026-08-09T18:34:49.287Z",
+    "projectRoot": "D:\\ACKIOS",
+    "report": {
+      "summary": {
+        "overallScore": 98,
+        "technologies": 2,
+        "dependencies": 11,
+        "risks": 1,
+        "architecture": "Monorepo"
+      },
+      "technologies": [
+        {
+          "name": "TypeScript",
+          "category": "language",
+          "detected": true
+        },
+        {
+          "name": "Node.js",
+          "category": "runtime",
+          "detected": true
+        }
+      ],
+      "architecture": {
+        "architecture": "Monorepo",
+        "layers": [
+          "Presentation",
+          "Application",
+          "Domain",
+          "Infrastructure",
+          "Testing"
+        ],
+        "hasTests": true,
+        "hasLint": true,
+        "hasFormatter": false,
+        "score": 100,
+        "recommendations": [
+          {
+            "severity": "info",
+            "message": "Formatter configuration not found."
+          }
+        ]
+      },
+      "dependencies": {
+        "dependencies": [
+          {
+            "name": "chalk",
+            "version": "^5.3.0",
+            "type": "dependency"
+          },
+          {
+            "name": "commander",
+            "version": "^12.1.0",
+            "type": "dependency"
+          },
+          {
+            "name": "@eslint/js",
+            "version": "^10.0.1",
+            "type": "devDependency"
+          },
+          {
+            "name": "@types/node",
+            "version": "^22.10.2",
+            "type": "devDependency"
+          },
+          {
+            "name": "eslint",
+            "version": "^10.6.0",
+            "type": "devDependency"
+          },
+          {
+            "name": "globals",
+            "version": "^17.7.0",
+            "type": "devDependency"
+          },
+          {
+            "name": "tsx",
+            "version": "^4.19.2",
+            "type": "devDependency"
+          },
+          {
+            "name": "typedoc",
+            "version": "^0.28.20",
+            "type": "devDependency"
+          },
+          {
+            "name": "typescript",
+            "version": "^5.7.2",
+            "type": "devDependency"
+          },
+          {
+            "name": "typescript-eslint",
+            "version": "^8.63.0",
+            "type": "devDependency"
+          },
+          {
+            "name": "vitest",
+            "version": "^4.1.10",
+            "type": "devDependency"
+          }
+        ],
+        "total": 11
+      },
+      "risks": {
+        "score": 95,
+        "risks": [
+          {
+            "id": "formatter",
+            "title": "Formatter Missing",
+            "description": "Code formatter configuration was not found.",
+            "level": "Low"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "7754954d-78d0-44c3-8f03-f8c7a06b5b1f",
+    "createdAt": "2026-08-09T18:34:56.469Z",
+    "projectRoot": "D:\\ACKIOS",
+    "report": {
+      "summary": {
+        "overallScore": 98,
+        "technologies": 2,
+        "dependencies": 11,
+        "risks": 1,
+        "architecture": "Monorepo"
+      },
+      "technologies": [
+        {
+          "name": "TypeScript",
+          "category": "language",
+          "detected": true
+        },
+        {
+          "name": "Node.js",
+          "category": "runtime",
+          "detected": true
+        }
+      ],
+      "architecture": {
+        "architecture": "Monorepo",
+        "layers": [
+          "Presentation",
+          "Application",
+          "Domain",
+          "Infrastructure",
+          "Testing"
+        ],
+        "hasTests": true,
+        "hasLint": true,
+        "hasFormatter": false,
+        "score": 100,
+        "recommendations": [
+          {
+            "severity": "info",
+            "message": "Formatter configuration not found."
+          }
+        ]
+      },
+      "dependencies": {
+        "dependencies": [
+          {
+            "name": "chalk",
+            "version": "^5.3.0",
+            "type": "dependency"
+          },
+          {
+            "name": "commander",
+            "version": "^12.1.0",
+            "type": "dependency"
+          },
+          {
+            "name": "@eslint/js",
+            "version": "^10.0.1",
+            "type": "devDependency"
+          },
+          {
+            "name": "@types/node",
+            "version": "^22.10.2",
+            "type": "devDependency"
+          },
+          {
+            "name": "eslint",
+            "version": "^10.6.0",
+            "type": "devDependency"
+          },
+          {
+            "name": "globals",
+            "version": "^17.7.0",
+            "type": "devDependency"
+          },
+          {
+            "name": "tsx",
+            "version": "^4.19.2",
+            "type": "devDependency"
+          },
+          {
+            "name": "typedoc",
+            "version": "^0.28.20",
+            "type": "devDependency"
+          },
+          {
+            "name": "typescript",
+            "version": "^5.7.2",
+            "type": "devDependency"
+          },
+          {
+            "name": "typescript-eslint",
+            "version": "^8.63.0",
+            "type": "devDependency"
+          },
+          {
+            "name": "vitest",
+            "version": "^4.1.10",
+            "type": "devDependency"
+          }
+        ],
+        "total": 11
+      },
+      "risks": {
+        "score": 95,
+        "risks": [
+          {
+            "id": "formatter",
+            "title": "Formatter Missing",
+            "description": "Code formatter configuration was not found.",
+            "level": "Low"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "bf1e1691-2de7-44d5-ac74-fa1fdcbb25d9",
+    "createdAt": "2026-08-09T18:39:09.931Z",
+    "projectRoot": "D:\\ACKIOS",
+    "report": {
+      "summary": {
+        "overallScore": 98,
+        "technologies": 2,
+        "dependencies": 11,
+        "risks": 1,
+        "architecture": "Monorepo"
+      },
+      "technologies": [
+        {
+          "name": "TypeScript",
+          "category": "language",
+          "detected": true
+        },
+        {
+          "name": "Node.js",
+          "category": "runtime",
+          "detected": true
+        }
+      ],
+      "architecture": {
+        "architecture": "Monorepo",
+        "layers": [
+          "Presentation",
+          "Application",
+          "Domain",
+          "Infrastructure",
+          "Testing"
+        ],
+        "hasTests": true,
+        "hasLint": true,
+        "hasFormatter": false,
+        "score": 100,
+        "recommendations": [
+          {
+            "severity": "info",
+            "message": "Formatter configuration not found."
+          }
+        ]
+      },
+      "dependencies": {
+        "dependencies": [
+          {
+            "name": "chalk",
+            "version": "^5.3.0",
+            "type": "dependency"
+          },
+          {
+            "name": "commander",
+            "version": "^12.1.0",
+            "type": "dependency"
+          },
+          {
+            "name": "@eslint/js",
+            "version": "^10.0.1",
+            "type": "devDependency"
+          },
+          {
+            "name": "@types/node",
+            "version": "^22.10.2",
+            "type": "devDependency"
+          },
+          {
+            "name": "eslint",
+            "version": "^10.6.0",
+            "type": "devDependency"
+          },
+          {
+            "name": "globals",
+            "version": "^17.7.0",
+            "type": "devDependency"
+          },
+          {
+            "name": "tsx",
+            "version": "^4.19.2",
+            "type": "devDependency"
+          },
+          {
+            "name": "typedoc",
+            "version": "^0.28.20",
+            "type": "devDependency"
+          },
+          {
+            "name": "typescript",
+            "version": "^5.7.2",
+            "type": "devDependency"
+          },
+          {
+            "name": "typescript-eslint",
+            "version": "^8.63.0",
+            "type": "devDependency"
+          },
+          {
+            "name": "vitest",
+            "version": "^4.1.10",
+            "type": "devDependency"
+          }
+        ],
+        "total": 11
+      },
+      "risks": {
+        "score": 95,
+        "risks": [
+          {
+            "id": "formatter",
+            "title": "Formatter Missing",
+            "description": "Code formatter configuration was not found.",
+            "level": "Low"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "4cf5c1ba-a4ca-4cd6-96b3-4aaf26ec062e",
+    "createdAt": "2026-08-09T18:39:17.421Z",
+    "projectRoot": "D:\\ACKIOS",
+    "report": {
+      "summary": {
+        "overallScore": 98,
+        "technologies": 2,
+        "dependencies": 11,
+        "risks": 1,
+        "architecture": "Monorepo"
+      },
+      "technologies": [
+        {
+          "name": "TypeScript",
+          "category": "language",
+          "detected": true
+        },
+        {
+          "name": "Node.js",
+          "category": "runtime",
+          "detected": true
+        }
+      ],
+      "architecture": {
+        "architecture": "Monorepo",
+        "layers": [
+          "Presentation",
+          "Application",
+          "Domain",
+          "Infrastructure",
+          "Testing"
+        ],
+        "hasTests": true,
+        "hasLint": true,
+        "hasFormatter": false,
+        "score": 100,
+        "recommendations": [
+          {
+            "severity": "info",
+            "message": "Formatter configuration not found."
+          }
+        ]
+      },
+      "dependencies": {
+        "dependencies": [
+          {
+            "name": "chalk",
+            "version": "^5.3.0",
+            "type": "dependency"
+          },
+          {
+            "name": "commander",
+            "version": "^12.1.0",
+            "type": "dependency"
+          },
+          {
+            "name": "@eslint/js",
+            "version": "^10.0.1",
+            "type": "devDependency"
+          },
+          {
+            "name": "@types/node",
+            "version": "^22.10.2",
+            "type": "devDependency"
+          },
+          {
+            "name": "eslint",
+            "version": "^10.6.0",
+            "type": "devDependency"
+          },
+          {
+            "name": "globals",
+            "version": "^17.7.0",
+            "type": "devDependency"
+          },
+          {
+            "name": "tsx",
+            "version": "^4.19.2",
+            "type": "devDependency"
+          },
+          {
+            "name": "typedoc",
+            "version": "^0.28.20",
+            "type": "devDependency"
+          },
+          {
+            "name": "typescript",
+            "version": "^5.7.2",
+            "type": "devDependency"
+          },
+          {
+            "name": "typescript-eslint",
+            "version": "^8.63.0",
+            "type": "devDependency"
+          },
+          {
+            "name": "vitest",
+            "version": "^4.1.10",
+            "type": "devDependency"
+          }
+        ],
+        "total": 11
+      },
+      "risks": {
+        "score": 95,
+        "risks": [
+          {
+            "id": "formatter",
+            "title": "Formatter Missing",
+            "description": "Code formatter configuration was not found.",
+            "level": "Low"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "68303658-1fdd-4210-9146-a3243af3bed7",
+    "createdAt": "2026-08-09T18:39:42.914Z",
+    "projectRoot": "D:\\ACKIOS",
+    "report": {
+      "summary": {
+        "overallScore": 98,
+        "technologies": 2,
+        "dependencies": 11,
+        "risks": 1,
+        "architecture": "Monorepo"
+      },
+      "technologies": [
+        {
+          "name": "TypeScript",
+          "category": "language",
+          "detected": true
+        },
+        {
+          "name": "Node.js",
+          "category": "runtime",
+          "detected": true
+        }
+      ],
+      "architecture": {
+        "architecture": "Monorepo",
+        "layers": [
+          "Presentation",
+          "Application",
+          "Domain",
+          "Infrastructure",
+          "Testing"
+        ],
+        "hasTests": true,
+        "hasLint": true,
+        "hasFormatter": false,
+        "score": 100,
+        "recommendations": [
+          {
+            "severity": "info",
+            "message": "Formatter configuration not found."
+          }
+        ]
+      },
+      "dependencies": {
+        "dependencies": [
+          {
+            "name": "chalk",
+            "version": "^5.3.0",
+            "type": "dependency"
+          },
+          {
+            "name": "commander",
+            "version": "^12.1.0",
+            "type": "dependency"
+          },
+          {
+            "name": "@eslint/js",
+            "version": "^10.0.1",
+            "type": "devDependency"
+          },
+          {
+            "name": "@types/node",
+            "version": "^22.10.2",
+            "type": "devDependency"
+          },
+          {
+            "name": "eslint",
+            "version": "^10.6.0",
+            "type": "devDependency"
+          },
+          {
+            "name": "globals",
+            "version": "^17.7.0",
+            "type": "devDependency"
+          },
+          {
+            "name": "tsx",
+            "version": "^4.19.2",
+            "type": "devDependency"
+          },
+          {
+            "name": "typedoc",
+            "version": "^0.28.20",
+            "type": "devDependency"
+          },
+          {
+            "name": "typescript",
+            "version": "^5.7.2",
+            "type": "devDependency"
+          },
+          {
+            "name": "typescript-eslint",
+            "version": "^8.63.0",
+            "type": "devDependency"
+          },
+          {
+            "name": "vitest",
+            "version": "^4.1.10",
+            "type": "devDependency"
+          }
+        ],
+        "total": 11
+      },
+      "risks": {
+        "score": 95,
+        "risks": [
+          {
+            "id": "formatter",
+            "title": "Formatter Missing",
+            "description": "Code formatter configuration was not found.",
+            "level": "Low"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "d6b202fb-a21d-4a4b-a8f6-61a5c365d0c3",
+    "createdAt": "2026-08-09T18:39:50.485Z",
+    "projectRoot": "D:\\ACKIOS",
+    "report": {
+      "summary": {
+        "overallScore": 98,
+        "technologies": 2,
+        "dependencies": 11,
+        "risks": 1,
+        "architecture": "Monorepo"
+      },
+      "technologies": [
+        {
+          "name": "TypeScript",
+          "category": "language",
+          "detected": true
+        },
+        {
+          "name": "Node.js",
+          "category": "runtime",
+          "detected": true
+        }
+      ],
+      "architecture": {
+        "architecture": "Monorepo",
+        "layers": [
+          "Presentation",
+          "Application",
+          "Domain",
+          "Infrastructure",
+          "Testing"
+        ],
+        "hasTests": true,
+        "hasLint": true,
+        "hasFormatter": false,
+        "score": 100,
+        "recommendations": [
+          {
+            "severity": "info",
+            "message": "Formatter configuration not found."
+          }
+        ]
+      },
+      "dependencies": {
+        "dependencies": [
+          {
+            "name": "chalk",
+            "version": "^5.3.0",
+            "type": "dependency"
+          },
+          {
+            "name": "commander",
+            "version": "^12.1.0",
+            "type": "dependency"
+          },
+          {
+            "name": "@eslint/js",
+            "version": "^10.0.1",
+            "type": "devDependency"
+          },
+          {
+            "name": "@types/node",
+            "version": "^22.10.2",
+            "type": "devDependency"
+          },
+          {
+            "name": "eslint",
+            "version": "^10.6.0",
+            "type": "devDependency"
+          },
+          {
+            "name": "globals",
+            "version": "^17.7.0",
+            "type": "devDependency"
+          },
+          {
+            "name": "tsx",
+            "version": "^4.19.2",
+            "type": "devDependency"
+          },
+          {
+            "name": "typedoc",
+            "version": "^0.28.20",
+            "type": "devDependency"
+          },
+          {
+            "name": "typescript",
+            "version": "^5.7.2",
+            "type": "devDependency"
+          },
+          {
+            "name": "typescript-eslint",
+            "version": "^8.63.0",
+            "type": "devDependency"
+          },
+          {
+            "name": "vitest",
+            "version": "^4.1.10",
+            "type": "devDependency"
+          }
+        ],
+        "total": 11
+      },
+      "risks": {
+        "score": 95,
+        "risks": [
+          {
+            "id": "formatter",
+            "title": "Formatter Missing",
+            "description": "Code formatter configuration was not found.",
+            "level": "Low"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "68841a10-5501-44d1-9740-bb0070e91fb6",
+    "createdAt": "2026-08-09T18:40:13.690Z",
+    "projectRoot": "D:\\ACKIOS",
+    "report": {
+      "summary": {
+        "overallScore": 98,
+        "technologies": 2,
+        "dependencies": 11,
+        "risks": 1,
+        "architecture": "Monorepo"
+      },
+      "technologies": [
+        {
+          "name": "TypeScript",
+          "category": "language",
+          "detected": true
+        },
+        {
+          "name": "Node.js",
+          "category": "runtime",
+          "detected": true
+        }
+      ],
+      "architecture": {
+        "architecture": "Monorepo",
+        "layers": [
+          "Presentation",
+          "Application",
+          "Domain",
+          "Infrastructure",
+          "Testing"
+        ],
+        "hasTests": true,
+        "hasLint": true,
+        "hasFormatter": false,
+        "score": 100,
+        "recommendations": [
+          {
+            "severity": "info",
+            "message": "Formatter configuration not found."
+          }
+        ]
+      },
+      "dependencies": {
+        "dependencies": [
+          {
+            "name": "chalk",
+            "version": "^5.3.0",
+            "type": "dependency"
+          },
+          {
+            "name": "commander",
+            "version": "^12.1.0",
+            "type": "dependency"
+          },
+          {
+            "name": "@eslint/js",
+            "version": "^10.0.1",
+            "type": "devDependency"
+          },
+          {
+            "name": "@types/node",
+            "version": "^22.10.2",
+            "type": "devDependency"
+          },
+          {
+            "name": "eslint",
+            "version": "^10.6.0",
+            "type": "devDependency"
+          },
+          {
+            "name": "globals",
+            "version": "^17.7.0",
+            "type": "devDependency"
+          },
+          {
+            "name": "tsx",
+            "version": "^4.19.2",
+            "type": "devDependency"
+          },
+          {
+            "name": "typedoc",
+            "version": "^0.28.20",
+            "type": "devDependency"
+          },
+          {
+            "name": "typescript",
+            "version": "^5.7.2",
+            "type": "devDependency"
+          },
+          {
+            "name": "typescript-eslint",
+            "version": "^8.63.0",
+            "type": "devDependency"
+          },
+          {
+            "name": "vitest",
+            "version": "^4.1.10",
+            "type": "devDependency"
+          }
+        ],
+        "total": 11
+      },
+      "risks": {
+        "score": 95,
+        "risks": [
+          {
+            "id": "formatter",
+            "title": "Formatter Missing",
+            "description": "Code formatter configuration was not found.",
+            "level": "Low"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "edf0b0b3-6d4f-4b1d-afd7-2171f4472986",
+    "createdAt": "2026-08-09T18:40:20.934Z",
+    "projectRoot": "D:\\ACKIOS",
+    "report": {
+      "summary": {
+        "overallScore": 98,
+        "technologies": 2,
+        "dependencies": 11,
+        "risks": 1,
+        "architecture": "Monorepo"
+      },
+      "technologies": [
+        {
+          "name": "TypeScript",
+          "category": "language",
+          "detected": true
+        },
+        {
+          "name": "Node.js",
+          "category": "runtime",
+          "detected": true
+        }
+      ],
+      "architecture": {
+        "architecture": "Monorepo",
+        "layers": [
+          "Presentation",
+          "Application",
+          "Domain",
+          "Infrastructure",
+          "Testing"
+        ],
+        "hasTests": true,
+        "hasLint": true,
+        "hasFormatter": false,
+        "score": 100,
+        "recommendations": [
+          {
+            "severity": "info",
+            "message": "Formatter configuration not found."
+          }
+        ]
+      },
+      "dependencies": {
+        "dependencies": [
+          {
+            "name": "chalk",
+            "version": "^5.3.0",
+            "type": "dependency"
+          },
+          {
+            "name": "commander",
+            "version": "^12.1.0",
+            "type": "dependency"
+          },
+          {
+            "name": "@eslint/js",
+            "version": "^10.0.1",
+            "type": "devDependency"
+          },
+          {
+            "name": "@types/node",
+            "version": "^22.10.2",
+            "type": "devDependency"
+          },
+          {
+            "name": "eslint",
+            "version": "^10.6.0",
+            "type": "devDependency"
+          },
+          {
+            "name": "globals",
+            "version": "^17.7.0",
+            "type": "devDependency"
+          },
+          {
+            "name": "tsx",
+            "version": "^4.19.2",
+            "type": "devDependency"
+          },
+          {
+            "name": "typedoc",
+            "version": "^0.28.20",
+            "type": "devDependency"
+          },
+          {
+            "name": "typescript",
+            "version": "^5.7.2",
+            "type": "devDependency"
+          },
+          {
+            "name": "typescript-eslint",
+            "version": "^8.63.0",
+            "type": "devDependency"
+          },
+          {
+            "name": "vitest",
+            "version": "^4.1.10",
+            "type": "devDependency"
+          }
+        ],
+        "total": 11
+      },
+      "risks": {
+        "score": 95,
+        "risks": [
+          {
+            "id": "formatter",
+            "title": "Formatter Missing",
+            "description": "Code formatter configuration was not found.",
+            "level": "Low"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "587d9d54-5b97-42d9-9386-4e53ca461920",
+    "createdAt": "2026-08-09T19:15:02.373Z",
+    "projectRoot": "D:\\ACKIOS",
+    "report": {
+      "summary": {
+        "overallScore": 98,
+        "technologies": 2,
+        "dependencies": 11,
+        "risks": 1,
+        "architecture": "Monorepo"
+      },
+      "technologies": [
+        {
+          "name": "TypeScript",
+          "category": "language",
+          "detected": true
+        },
+        {
+          "name": "Node.js",
+          "category": "runtime",
+          "detected": true
+        }
+      ],
+      "architecture": {
+        "architecture": "Monorepo",
+        "layers": [
+          "Presentation",
+          "Application",
+          "Domain",
+          "Infrastructure",
+          "Testing"
+        ],
+        "hasTests": true,
+        "hasLint": true,
+        "hasFormatter": false,
+        "score": 100,
+        "recommendations": [
+          {
+            "severity": "info",
+            "message": "Formatter configuration not found."
+          }
+        ]
+      },
+      "dependencies": {
+        "dependencies": [
+          {
+            "name": "chalk",
+            "version": "^5.3.0",
+            "type": "dependency"
+          },
+          {
+            "name": "commander",
+            "version": "^12.1.0",
+            "type": "dependency"
+          },
+          {
+            "name": "@eslint/js",
+            "version": "^10.0.1",
+            "type": "devDependency"
+          },
+          {
+            "name": "@types/node",
+            "version": "^22.10.2",
+            "type": "devDependency"
+          },
+          {
+            "name": "eslint",
+            "version": "^10.6.0",
+            "type": "devDependency"
+          },
+          {
+            "name": "globals",
+            "version": "^17.7.0",
+            "type": "devDependency"
+          },
+          {
+            "name": "tsx",
+            "version": "^4.19.2",
+            "type": "devDependency"
+          },
+          {
+            "name": "typedoc",
+            "version": "^0.28.20",
+            "type": "devDependency"
+          },
+          {
+            "name": "typescript",
+            "version": "^5.7.2",
+            "type": "devDependency"
+          },
+          {
+            "name": "typescript-eslint",
+            "version": "^8.63.0",
+            "type": "devDependency"
+          },
+          {
+            "name": "vitest",
+            "version": "^4.1.10",
+            "type": "devDependency"
+          }
+        ],
+        "total": 11
+      },
+      "risks": {
+        "score": 95,
+        "risks": [
+          {
+            "id": "formatter",
+            "title": "Formatter Missing",
+            "description": "Code formatter configuration was not found.",
+            "level": "Low"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "8d62cab5-498a-42bf-beb9-b08d5924d629",
+    "createdAt": "2026-08-09T19:15:09.950Z",
+    "projectRoot": "D:\\ACKIOS",
+    "report": {
+      "summary": {
+        "overallScore": 98,
+        "technologies": 2,
+        "dependencies": 11,
+        "risks": 1,
+        "architecture": "Monorepo"
+      },
+      "technologies": [
+        {
+          "name": "TypeScript",
+          "category": "language",
+          "detected": true
+        },
+        {
+          "name": "Node.js",
+          "category": "runtime",
+          "detected": true
+        }
+      ],
+      "architecture": {
+        "architecture": "Monorepo",
+        "layers": [
+          "Presentation",
+          "Application",
+          "Domain",
+          "Infrastructure",
+          "Testing"
+        ],
+        "hasTests": true,
+        "hasLint": true,
+        "hasFormatter": false,
+        "score": 100,
+        "recommendations": [
+          {
+            "severity": "info",
+            "message": "Formatter configuration not found."
+          }
+        ]
+      },
+      "dependencies": {
+        "dependencies": [
+          {
+            "name": "chalk",
+            "version": "^5.3.0",
+            "type": "dependency"
+          },
+          {
+            "name": "commander",
+            "version": "^12.1.0",
+            "type": "dependency"
+          },
+          {
+            "name": "@eslint/js",
+            "version": "^10.0.1",
+            "type": "devDependency"
+          },
+          {
+            "name": "@types/node",
+            "version": "^22.10.2",
+            "type": "devDependency"
+          },
+          {
+            "name": "eslint",
+            "version": "^10.6.0",
+            "type": "devDependency"
+          },
+          {
+            "name": "globals",
+            "version": "^17.7.0",
+            "type": "devDependency"
+          },
+          {
+            "name": "tsx",
+            "version": "^4.19.2",
+            "type": "devDependency"
+          },
+          {
+            "name": "typedoc",
+            "version": "^0.28.20",
+            "type": "devDependency"
+          },
+          {
+            "name": "typescript",
+            "version": "^5.7.2",
+            "type": "devDependency"
+          },
+          {
+            "name": "typescript-eslint",
+            "version": "^8.63.0",
+            "type": "devDependency"
+          },
+          {
+            "name": "vitest",
+            "version": "^4.1.10",
+            "type": "devDependency"
+          }
+        ],
+        "total": 11
+      },
+      "risks": {
+        "score": 95,
+        "risks": [
+          {
+            "id": "formatter",
+            "title": "Formatter Missing",
+            "description": "Code formatter configuration was not found.",
+            "level": "Low"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "1a86d49a-669b-4848-8c7a-a0e2e5a3bc56",
+    "createdAt": "2026-08-09T19:15:18.505Z",
+    "projectRoot": "D:\\ACKIOS",
+    "report": {
+      "summary": {
+        "overallScore": 98,
+        "technologies": 2,
+        "dependencies": 11,
+        "risks": 1,
+        "architecture": "Monorepo"
+      },
+      "technologies": [
+        {
+          "name": "TypeScript",
+          "category": "language",
+          "detected": true
+        },
+        {
+          "name": "Node.js",
+          "category": "runtime",
+          "detected": true
+        }
+      ],
+      "architecture": {
+        "architecture": "Monorepo",
+        "layers": [
+          "Presentation",
+          "Application",
+          "Domain",
+          "Infrastructure",
+          "Testing"
+        ],
+        "hasTests": true,
+        "hasLint": true,
+        "hasFormatter": false,
+        "score": 100,
+        "recommendations": [
+          {
+            "severity": "info",
+            "message": "Formatter configuration not found."
+          }
+        ]
+      },
+      "dependencies": {
+        "dependencies": [
+          {
+            "name": "chalk",
+            "version": "^5.3.0",
+            "type": "dependency"
+          },
+          {
+            "name": "commander",
+            "version": "^12.1.0",
+            "type": "dependency"
+          },
+          {
+            "name": "@eslint/js",
+            "version": "^10.0.1",
+            "type": "devDependency"
+          },
+          {
+            "name": "@types/node",
+            "version": "^22.10.2",
+            "type": "devDependency"
+          },
+          {
+            "name": "eslint",
+            "version": "^10.6.0",
+            "type": "devDependency"
+          },
+          {
+            "name": "globals",
+            "version": "^17.7.0",
+            "type": "devDependency"
+          },
+          {
+            "name": "tsx",
+            "version": "^4.19.2",
+            "type": "devDependency"
+          },
+          {
+            "name": "typedoc",
+            "version": "^0.28.20",
+            "type": "devDependency"
+          },
+          {
+            "name": "typescript",
+            "version": "^5.7.2",
+            "type": "devDependency"
+          },
+          {
+            "name": "typescript-eslint",
+            "version": "^8.63.0",
+            "type": "devDependency"
+          },
+          {
+            "name": "vitest",
+            "version": "^4.1.10",
+            "type": "devDependency"
+          }
+        ],
+        "total": 11
+      },
+      "risks": {
+        "score": 95,
+        "risks": [
+          {
+            "id": "formatter",
+            "title": "Formatter Missing",
+            "description": "Code formatter configuration was not found.",
+            "level": "Low"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "1e8f305a-ec1b-4724-ae71-f30b8824567f",
+    "createdAt": "2026-08-09T19:15:26.308Z",
+    "projectRoot": "D:\\ACKIOS",
+    "report": {
+      "summary": {
+        "overallScore": 98,
+        "technologies": 2,
+        "dependencies": 11,
+        "risks": 1,
+        "architecture": "Monorepo"
+      },
+      "technologies": [
+        {
+          "name": "TypeScript",
+          "category": "language",
+          "detected": true
+        },
+        {
+          "name": "Node.js",
+          "category": "runtime",
+          "detected": true
+        }
+      ],
+      "architecture": {
+        "architecture": "Monorepo",
+        "layers": [
+          "Presentation",
+          "Application",
+          "Domain",
+          "Infrastructure",
+          "Testing"
+        ],
+        "hasTests": true,
+        "hasLint": true,
+        "hasFormatter": false,
+        "score": 100,
+        "recommendations": [
+          {
+            "severity": "info",
+            "message": "Formatter configuration not found."
+          }
+        ]
+      },
+      "dependencies": {
+        "dependencies": [
+          {
+            "name": "chalk",
+            "version": "^5.3.0",
+            "type": "dependency"
+          },
+          {
+            "name": "commander",
+            "version": "^12.1.0",
+            "type": "dependency"
+          },
+          {
+            "name": "@eslint/js",
+            "version": "^10.0.1",
+            "type": "devDependency"
+          },
+          {
+            "name": "@types/node",
+            "version": "^22.10.2",
+            "type": "devDependency"
+          },
+          {
+            "name": "eslint",
+            "version": "^10.6.0",
+            "type": "devDependency"
+          },
+          {
+            "name": "globals",
+            "version": "^17.7.0",
+            "type": "devDependency"
+          },
+          {
+            "name": "tsx",
+            "version": "^4.19.2",
+            "type": "devDependency"
+          },
+          {
+            "name": "typedoc",
+            "version": "^0.28.20",
+            "type": "devDependency"
+          },
+          {
+            "name": "typescript",
+            "version": "^5.7.2",
+            "type": "devDependency"
+          },
+          {
+            "name": "typescript-eslint",
+            "version": "^8.63.0",
+            "type": "devDependency"
+          },
+          {
+            "name": "vitest",
+            "version": "^4.1.10",
+            "type": "devDependency"
+          }
+        ],
+        "total": 11
+      },
+      "risks": {
+        "score": 95,
+        "risks": [
+          {
+            "id": "formatter",
+            "title": "Formatter Missing",
+            "description": "Code formatter configuration was not found.",
+            "level": "Low"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "66650d0f-347f-4621-bf36-8476bf956842",
+    "createdAt": "2026-08-11T18:25:46.811Z",
+    "projectRoot": "D:\\ACKIOS",
+    "report": {
+      "summary": {
+        "overallScore": 98,
+        "technologies": 2,
+        "dependencies": 11,
+        "risks": 1,
+        "architecture": "Monorepo"
+      },
+      "technologies": [
+        {
+          "name": "TypeScript",
+          "category": "language",
+          "detected": true
+        },
+        {
+          "name": "Node.js",
+          "category": "runtime",
+          "detected": true
+        }
+      ],
+      "architecture": {
+        "architecture": "Monorepo",
+        "layers": [
+          "Presentation",
+          "Application",
+          "Domain",
+          "Infrastructure",
+          "Testing"
+        ],
+        "hasTests": true,
+        "hasLint": true,
+        "hasFormatter": false,
+        "score": 100,
+        "recommendations": [
+          {
+            "severity": "info",
+            "message": "Formatter configuration not found."
+          }
+        ]
+      },
+      "dependencies": {
+        "dependencies": [
+          {
+            "name": "chalk",
+            "version": "^5.3.0",
+            "type": "dependency"
+          },
+          {
+            "name": "commander",
+            "version": "^12.1.0",
+            "type": "dependency"
+          },
+          {
+            "name": "@eslint/js",
+            "version": "^10.0.1",
+            "type": "devDependency"
+          },
+          {
+            "name": "@types/node",
+            "version": "^22.10.2",
+            "type": "devDependency"
+          },
+          {
+            "name": "eslint",
+            "version": "^10.6.0",
+            "type": "devDependency"
+          },
+          {
+            "name": "globals",
+            "version": "^17.7.0",
+            "type": "devDependency"
+          },
+          {
+            "name": "tsx",
+            "version": "^4.19.2",
+            "type": "devDependency"
+          },
+          {
+            "name": "typedoc",
+            "version": "^0.28.20",
+            "type": "devDependency"
+          },
+          {
+            "name": "typescript",
+            "version": "^5.7.2",
+            "type": "devDependency"
+          },
+          {
+            "name": "typescript-eslint",
+            "version": "^8.63.0",
+            "type": "devDependency"
+          },
+          {
+            "name": "vitest",
+            "version": "^4.1.10",
+            "type": "devDependency"
+          }
+        ],
+        "total": 11
+      },
+      "risks": {
+        "score": 95,
+        "risks": [
+          {
+            "id": "formatter",
+            "title": "Formatter Missing",
+            "description": "Code formatter configuration was not found.",
+            "level": "Low"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "5dbc483d-8717-4b89-8788-aee37282445a",
+    "createdAt": "2026-08-11T18:25:54.013Z",
+    "projectRoot": "D:\\ACKIOS",
+    "report": {
+      "summary": {
+        "overallScore": 98,
+        "technologies": 2,
+        "dependencies": 11,
+        "risks": 1,
+        "architecture": "Monorepo"
+      },
+      "technologies": [
+        {
+          "name": "TypeScript",
+          "category": "language",
+          "detected": true
+        },
+        {
+          "name": "Node.js",
+          "category": "runtime",
+          "detected": true
+        }
+      ],
+      "architecture": {
+        "architecture": "Monorepo",
+        "layers": [
+          "Presentation",
+          "Application",
+          "Domain",
+          "Infrastructure",
+          "Testing"
+        ],
+        "hasTests": true,
+        "hasLint": true,
+        "hasFormatter": false,
+        "score": 100,
+        "recommendations": [
+          {
+            "severity": "info",
+            "message": "Formatter configuration not found."
+          }
+        ]
+      },
+      "dependencies": {
+        "dependencies": [
+          {
+            "name": "chalk",
+            "version": "^5.3.0",
+            "type": "dependency"
+          },
+          {
+            "name": "commander",
+            "version": "^12.1.0",
+            "type": "dependency"
+          },
+          {
+            "name": "@eslint/js",
+            "version": "^10.0.1",
+            "type": "devDependency"
+          },
+          {
+            "name": "@types/node",
+            "version": "^22.10.2",
+            "type": "devDependency"
+          },
+          {
+            "name": "eslint",
+            "version": "^10.6.0",
+            "type": "devDependency"
+          },
+          {
+            "name": "globals",
+            "version": "^17.7.0",
+            "type": "devDependency"
+          },
+          {
+            "name": "tsx",
+            "version": "^4.19.2",
+            "type": "devDependency"
+          },
+          {
+            "name": "typedoc",
+            "version": "^0.28.20",
+            "type": "devDependency"
+          },
+          {
+            "name": "typescript",
+            "version": "^5.7.2",
+            "type": "devDependency"
+          },
+          {
+            "name": "typescript-eslint",
+            "version": "^8.63.0",
+            "type": "devDependency"
+          },
+          {
+            "name": "vitest",
+            "version": "^4.1.10",
+            "type": "devDependency"
+          }
+        ],
+        "total": 11
+      },
+      "risks": {
+        "score": 95,
+        "risks": [
+          {
+            "id": "formatter",
+            "title": "Formatter Missing",
+            "description": "Code formatter configuration was not found.",
+            "level": "Low"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "df9a5558-c46d-45f2-863d-c135ba19b9ce",
+    "createdAt": "2026-08-11T20:44:03.110Z",
+    "projectRoot": "D:\\ACKIOS",
+    "report": {
+      "summary": {
+        "overallScore": 98,
+        "technologies": 2,
+        "dependencies": 11,
+        "risks": 1,
+        "architecture": "Monorepo"
+      },
+      "technologies": [
+        {
+          "name": "TypeScript",
+          "category": "language",
+          "detected": true
+        },
+        {
+          "name": "Node.js",
+          "category": "runtime",
+          "detected": true
+        }
+      ],
+      "architecture": {
+        "architecture": "Monorepo",
+        "layers": [
+          "Presentation",
+          "Application",
+          "Domain",
+          "Infrastructure",
+          "Testing"
+        ],
+        "hasTests": true,
+        "hasLint": true,
+        "hasFormatter": false,
+        "score": 100,
+        "recommendations": [
+          {
+            "severity": "info",
+            "message": "Formatter configuration not found."
+          }
+        ]
+      },
+      "dependencies": {
+        "dependencies": [
+          {
+            "name": "chalk",
+            "version": "^5.3.0",
+            "type": "dependency"
+          },
+          {
+            "name": "commander",
+            "version": "^12.1.0",
+            "type": "dependency"
+          },
+          {
+            "name": "@eslint/js",
+            "version": "^10.0.1",
+            "type": "devDependency"
+          },
+          {
+            "name": "@types/node",
+            "version": "^22.10.2",
+            "type": "devDependency"
+          },
+          {
+            "name": "eslint",
+            "version": "^10.6.0",
+            "type": "devDependency"
+          },
+          {
+            "name": "globals",
+            "version": "^17.7.0",
+            "type": "devDependency"
+          },
+          {
+            "name": "tsx",
+            "version": "^4.19.2",
+            "type": "devDependency"
+          },
+          {
+            "name": "typedoc",
+            "version": "^0.28.20",
+            "type": "devDependency"
+          },
+          {
+            "name": "typescript",
+            "version": "^5.7.2",
+            "type": "devDependency"
+          },
+          {
+            "name": "typescript-eslint",
+            "version": "^8.63.0",
+            "type": "devDependency"
+          },
+          {
+            "name": "vitest",
+            "version": "^4.1.10",
+            "type": "devDependency"
+          }
+        ],
+        "total": 11
+      },
+      "risks": {
+        "score": 95,
+        "risks": [
+          {
+            "id": "formatter",
+            "title": "Formatter Missing",
+            "description": "Code formatter configuration was not found.",
+            "level": "Low"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "d0906d6f-b824-47dc-baaf-7e826bf5819e",
+    "createdAt": "2026-08-11T20:44:10.310Z",
+    "projectRoot": "D:\\ACKIOS",
+    "report": {
+      "summary": {
+        "overallScore": 98,
+        "technologies": 2,
+        "dependencies": 11,
+        "risks": 1,
+        "architecture": "Monorepo"
+      },
+      "technologies": [
+        {
+          "name": "TypeScript",
+          "category": "language",
+          "detected": true
+        },
+        {
+          "name": "Node.js",
+          "category": "runtime",
+          "detected": true
+        }
+      ],
+      "architecture": {
+        "architecture": "Monorepo",
+        "layers": [
+          "Presentation",
+          "Application",
+          "Domain",
+          "Infrastructure",
+          "Testing"
+        ],
+        "hasTests": true,
+        "hasLint": true,
+        "hasFormatter": false,
+        "score": 100,
+        "recommendations": [
+          {
+            "severity": "info",
+            "message": "Formatter configuration not found."
+          }
+        ]
+      },
+      "dependencies": {
+        "dependencies": [
+          {
+            "name": "chalk",
+            "version": "^5.3.0",
+            "type": "dependency"
+          },
+          {
+            "name": "commander",
+            "version": "^12.1.0",
+            "type": "dependency"
+          },
+          {
+            "name": "@eslint/js",
+            "version": "^10.0.1",
+            "type": "devDependency"
+          },
+          {
+            "name": "@types/node",
+            "version": "^22.10.2",
+            "type": "devDependency"
+          },
+          {
+            "name": "eslint",
+            "version": "^10.6.0",
+            "type": "devDependency"
+          },
+          {
+            "name": "globals",
+            "version": "^17.7.0",
+            "type": "devDependency"
+          },
+          {
+            "name": "tsx",
+            "version": "^4.19.2",
+            "type": "devDependency"
+          },
+          {
+            "name": "typedoc",
+            "version": "^0.28.20",
+            "type": "devDependency"
+          },
+          {
+            "name": "typescript",
+            "version": "^5.7.2",
+            "type": "devDependency"
+          },
+          {
+            "name": "typescript-eslint",
+            "version": "^8.63.0",
+            "type": "devDependency"
+          },
+          {
+            "name": "vitest",
+            "version": "^4.1.10",
+            "type": "devDependency"
+          }
+        ],
+        "total": 11
+      },
+      "risks": {
+        "score": 95,
+        "risks": [
+          {
+            "id": "formatter",
+            "title": "Formatter Missing",
+            "description": "Code formatter configuration was not found.",
+            "level": "Low"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "1a17a01e-11a5-43b6-b4fe-2cb2f0053b6c",
+    "createdAt": "2026-08-11T20:45:22.930Z",
+    "projectRoot": "D:\\ACKIOS",
+    "report": {
+      "summary": {
+        "overallScore": 98,
+        "technologies": 2,
+        "dependencies": 11,
+        "risks": 1,
+        "architecture": "Monorepo"
+      },
+      "technologies": [
+        {
+          "name": "TypeScript",
+          "category": "language",
+          "detected": true
+        },
+        {
+          "name": "Node.js",
+          "category": "runtime",
+          "detected": true
+        }
+      ],
+      "architecture": {
+        "architecture": "Monorepo",
+        "layers": [
+          "Presentation",
+          "Application",
+          "Domain",
+          "Infrastructure",
+          "Testing"
+        ],
+        "hasTests": true,
+        "hasLint": true,
+        "hasFormatter": false,
+        "score": 100,
+        "recommendations": [
+          {
+            "severity": "info",
+            "message": "Formatter configuration not found."
+          }
+        ]
+      },
+      "dependencies": {
+        "dependencies": [
+          {
+            "name": "chalk",
+            "version": "^5.3.0",
+            "type": "dependency"
+          },
+          {
+            "name": "commander",
+            "version": "^12.1.0",
+            "type": "dependency"
+          },
+          {
+            "name": "@eslint/js",
+            "version": "^10.0.1",
+            "type": "devDependency"
+          },
+          {
+            "name": "@types/node",
+            "version": "^22.10.2",
+            "type": "devDependency"
+          },
+          {
+            "name": "eslint",
+            "version": "^10.6.0",
+            "type": "devDependency"
+          },
+          {
+            "name": "globals",
+            "version": "^17.7.0",
+            "type": "devDependency"
+          },
+          {
+            "name": "tsx",
+            "version": "^4.19.2",
+            "type": "devDependency"
+          },
+          {
+            "name": "typedoc",
+            "version": "^0.28.20",
+            "type": "devDependency"
+          },
+          {
+            "name": "typescript",
+            "version": "^5.7.2",
+            "type": "devDependency"
+          },
+          {
+            "name": "typescript-eslint",
+            "version": "^8.63.0",
+            "type": "devDependency"
+          },
+          {
+            "name": "vitest",
+            "version": "^4.1.10",
+            "type": "devDependency"
+          }
+        ],
+        "total": 11
+      },
+      "risks": {
+        "score": 95,
+        "risks": [
+          {
+            "id": "formatter",
+            "title": "Formatter Missing",
+            "description": "Code formatter configuration was not found.",
+            "level": "Low"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "c7ed9c25-5ac6-4207-a3c2-f98ef2966a09",
+    "createdAt": "2026-08-11T20:45:30.067Z",
+    "projectRoot": "D:\\ACKIOS",
+    "report": {
+      "summary": {
+        "overallScore": 98,
+        "technologies": 2,
+        "dependencies": 11,
+        "risks": 1,
+        "architecture": "Monorepo"
+      },
+      "technologies": [
+        {
+          "name": "TypeScript",
+          "category": "language",
+          "detected": true
+        },
+        {
+          "name": "Node.js",
+          "category": "runtime",
+          "detected": true
+        }
+      ],
+      "architecture": {
+        "architecture": "Monorepo",
+        "layers": [
+          "Presentation",
+          "Application",
+          "Domain",
+          "Infrastructure",
+          "Testing"
+        ],
+        "hasTests": true,
+        "hasLint": true,
+        "hasFormatter": false,
+        "score": 100,
+        "recommendations": [
+          {
+            "severity": "info",
+            "message": "Formatter configuration not found."
+          }
+        ]
+      },
+      "dependencies": {
+        "dependencies": [
+          {
+            "name": "chalk",
+            "version": "^5.3.0",
+            "type": "dependency"
+          },
+          {
+            "name": "commander",
+            "version": "^12.1.0",
+            "type": "dependency"
+          },
+          {
+            "name": "@eslint/js",
+            "version": "^10.0.1",
+            "type": "devDependency"
+          },
+          {
+            "name": "@types/node",
+            "version": "^22.10.2",
+            "type": "devDependency"
+          },
+          {
+            "name": "eslint",
+            "version": "^10.6.0",
+            "type": "devDependency"
+          },
+          {
+            "name": "globals",
+            "version": "^17.7.0",
+            "type": "devDependency"
+          },
+          {
+            "name": "tsx",
+            "version": "^4.19.2",
+            "type": "devDependency"
+          },
+          {
+            "name": "typedoc",
+            "version": "^0.28.20",
+            "type": "devDependency"
+          },
+          {
+            "name": "typescript",
+            "version": "^5.7.2",
+            "type": "devDependency"
+          },
+          {
+            "name": "typescript-eslint",
+            "version": "^8.63.0",
+            "type": "devDependency"
+          },
+          {
+            "name": "vitest",
+            "version": "^4.1.10",
+            "type": "devDependency"
+          }
+        ],
+        "total": 11
+      },
+      "risks": {
+        "score": 95,
+        "risks": [
+          {
+            "id": "formatter",
+            "title": "Formatter Missing",
+            "description": "Code formatter configuration was not found.",
+            "level": "Low"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "beedcab4-76e6-4903-ab87-920b9c28370f",
+    "createdAt": "2026-08-11T20:49:54.347Z",
+    "projectRoot": "D:\\ACKIOS",
+    "report": {
+      "summary": {
+        "overallScore": 98,
+        "technologies": 2,
+        "dependencies": 11,
+        "risks": 1,
+        "architecture": "Monorepo"
+      },
+      "technologies": [
+        {
+          "name": "TypeScript",
+          "category": "language",
+          "detected": true
+        },
+        {
+          "name": "Node.js",
+          "category": "runtime",
+          "detected": true
+        }
+      ],
+      "architecture": {
+        "architecture": "Monorepo",
+        "layers": [
+          "Presentation",
+          "Application",
+          "Domain",
+          "Infrastructure",
+          "Testing"
+        ],
+        "hasTests": true,
+        "hasLint": true,
+        "hasFormatter": false,
+        "score": 100,
+        "recommendations": [
+          {
+            "severity": "info",
+            "message": "Formatter configuration not found."
+          }
+        ]
+      },
+      "dependencies": {
+        "dependencies": [
+          {
+            "name": "chalk",
+            "version": "^5.3.0",
+            "type": "dependency"
+          },
+          {
+            "name": "commander",
+            "version": "^12.1.0",
+            "type": "dependency"
+          },
+          {
+            "name": "@eslint/js",
+            "version": "^10.0.1",
+            "type": "devDependency"
+          },
+          {
+            "name": "@types/node",
+            "version": "^22.10.2",
+            "type": "devDependency"
+          },
+          {
+            "name": "eslint",
+            "version": "^10.6.0",
+            "type": "devDependency"
+          },
+          {
+            "name": "globals",
+            "version": "^17.7.0",
+            "type": "devDependency"
+          },
+          {
+            "name": "tsx",
+            "version": "^4.19.2",
+            "type": "devDependency"
+          },
+          {
+            "name": "typedoc",
+            "version": "^0.28.20",
+            "type": "devDependency"
+          },
+          {
+            "name": "typescript",
+            "version": "^5.7.2",
+            "type": "devDependency"
+          },
+          {
+            "name": "typescript-eslint",
+            "version": "^8.63.0",
+            "type": "devDependency"
+          },
+          {
+            "name": "vitest",
+            "version": "^4.1.10",
+            "type": "devDependency"
+          }
+        ],
+        "total": 11
+      },
+      "risks": {
+        "score": 95,
+        "risks": [
+          {
+            "id": "formatter",
+            "title": "Formatter Missing",
+            "description": "Code formatter configuration was not found.",
+            "level": "Low"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "9bd39aaa-50af-447e-9884-40a4373b2993",
+    "createdAt": "2026-08-11T20:50:01.438Z",
+    "projectRoot": "D:\\ACKIOS",
+    "report": {
+      "summary": {
+        "overallScore": 98,
+        "technologies": 2,
+        "dependencies": 11,
+        "risks": 1,
+        "architecture": "Monorepo"
+      },
+      "technologies": [
+        {
+          "name": "TypeScript",
+          "category": "language",
+          "detected": true
+        },
+        {
+          "name": "Node.js",
+          "category": "runtime",
+          "detected": true
+        }
+      ],
+      "architecture": {
+        "architecture": "Monorepo",
+        "layers": [
+          "Presentation",
+          "Application",
+          "Domain",
+          "Infrastructure",
+          "Testing"
+        ],
+        "hasTests": true,
+        "hasLint": true,
+        "hasFormatter": false,
+        "score": 100,
+        "recommendations": [
+          {
+            "severity": "info",
+            "message": "Formatter configuration not found."
+          }
+        ]
+      },
+      "dependencies": {
+        "dependencies": [
+          {
+            "name": "chalk",
+            "version": "^5.3.0",
+            "type": "dependency"
+          },
+          {
+            "name": "commander",
+            "version": "^12.1.0",
+            "type": "dependency"
+          },
+          {
+            "name": "@eslint/js",
+            "version": "^10.0.1",
+            "type": "devDependency"
+          },
+          {
+            "name": "@types/node",
+            "version": "^22.10.2",
+            "type": "devDependency"
+          },
+          {
+            "name": "eslint",
+            "version": "^10.6.0",
+            "type": "devDependency"
+          },
+          {
+            "name": "globals",
+            "version": "^17.7.0",
+            "type": "devDependency"
+          },
+          {
+            "name": "tsx",
+            "version": "^4.19.2",
+            "type": "devDependency"
+          },
+          {
+            "name": "typedoc",
+            "version": "^0.28.20",
+            "type": "devDependency"
+          },
+          {
+            "name": "typescript",
+            "version": "^5.7.2",
+            "type": "devDependency"
+          },
+          {
+            "name": "typescript-eslint",
+            "version": "^8.63.0",
+            "type": "devDependency"
+          },
+          {
+            "name": "vitest",
+            "version": "^4.1.10",
+            "type": "devDependency"
+          }
+        ],
+        "total": 11
+      },
+      "risks": {
+        "score": 95,
+        "risks": [
+          {
+            "id": "formatter",
+            "title": "Formatter Missing",
+            "description": "Code formatter configuration was not found.",
+            "level": "Low"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "685ac798-ea2f-4449-b7ec-627c8e91df46",
+    "createdAt": "2026-08-11T20:59:34.518Z",
+    "projectRoot": "D:\\ACKIOS",
+    "report": {
+      "summary": {
+        "overallScore": 98,
+        "technologies": 2,
+        "dependencies": 11,
+        "risks": 1,
+        "architecture": "Monorepo"
+      },
+      "technologies": [
+        {
+          "name": "TypeScript",
+          "category": "language",
+          "detected": true
+        },
+        {
+          "name": "Node.js",
+          "category": "runtime",
+          "detected": true
+        }
+      ],
+      "architecture": {
+        "architecture": "Monorepo",
+        "layers": [
+          "Presentation",
+          "Application",
+          "Domain",
+          "Infrastructure",
+          "Testing"
+        ],
+        "hasTests": true,
+        "hasLint": true,
+        "hasFormatter": false,
+        "score": 100,
+        "recommendations": [
+          {
+            "severity": "info",
+            "message": "Formatter configuration not found."
+          }
+        ]
+      },
+      "dependencies": {
+        "dependencies": [
+          {
+            "name": "chalk",
+            "version": "^5.3.0",
+            "type": "dependency"
+          },
+          {
+            "name": "commander",
+            "version": "^12.1.0",
+            "type": "dependency"
+          },
+          {
+            "name": "@eslint/js",
+            "version": "^10.0.1",
+            "type": "devDependency"
+          },
+          {
+            "name": "@types/node",
+            "version": "^22.10.2",
+            "type": "devDependency"
+          },
+          {
+            "name": "eslint",
+            "version": "^10.6.0",
+            "type": "devDependency"
+          },
+          {
+            "name": "globals",
+            "version": "^17.7.0",
+            "type": "devDependency"
+          },
+          {
+            "name": "tsx",
+            "version": "^4.19.2",
+            "type": "devDependency"
+          },
+          {
+            "name": "typedoc",
+            "version": "^0.28.20",
+            "type": "devDependency"
+          },
+          {
+            "name": "typescript",
+            "version": "^5.7.2",
+            "type": "devDependency"
+          },
+          {
+            "name": "typescript-eslint",
+            "version": "^8.63.0",
+            "type": "devDependency"
+          },
+          {
+            "name": "vitest",
+            "version": "^4.1.10",
+            "type": "devDependency"
+          }
+        ],
+        "total": 11
+      },
+      "risks": {
+        "score": 95,
+        "risks": [
+          {
+            "id": "formatter",
+            "title": "Formatter Missing",
+            "description": "Code formatter configuration was not found.",
+            "level": "Low"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "331abb41-e216-48bd-b813-d5fc79a2958f",
+    "createdAt": "2026-08-11T20:59:41.646Z",
+    "projectRoot": "D:\\ACKIOS",
+    "report": {
+      "summary": {
+        "overallScore": 98,
+        "technologies": 2,
+        "dependencies": 11,
+        "risks": 1,
+        "architecture": "Monorepo"
+      },
+      "technologies": [
+        {
+          "name": "TypeScript",
+          "category": "language",
+          "detected": true
+        },
+        {
+          "name": "Node.js",
+          "category": "runtime",
+          "detected": true
+        }
+      ],
+      "architecture": {
+        "architecture": "Monorepo",
+        "layers": [
+          "Presentation",
+          "Application",
+          "Domain",
+          "Infrastructure",
+          "Testing"
+        ],
+        "hasTests": true,
+        "hasLint": true,
+        "hasFormatter": false,
+        "score": 100,
+        "recommendations": [
+          {
+            "severity": "info",
+            "message": "Formatter configuration not found."
+          }
+        ]
+      },
+      "dependencies": {
+        "dependencies": [
+          {
+            "name": "chalk",
+            "version": "^5.3.0",
+            "type": "dependency"
+          },
+          {
+            "name": "commander",
+            "version": "^12.1.0",
+            "type": "dependency"
+          },
+          {
+            "name": "@eslint/js",
+            "version": "^10.0.1",
+            "type": "devDependency"
+          },
+          {
+            "name": "@types/node",
+            "version": "^22.10.2",
+            "type": "devDependency"
+          },
+          {
+            "name": "eslint",
+            "version": "^10.6.0",
+            "type": "devDependency"
+          },
+          {
+            "name": "globals",
+            "version": "^17.7.0",
+            "type": "devDependency"
+          },
+          {
+            "name": "tsx",
+            "version": "^4.19.2",
+            "type": "devDependency"
+          },
+          {
+            "name": "typedoc",
+            "version": "^0.28.20",
+            "type": "devDependency"
+          },
+          {
+            "name": "typescript",
+            "version": "^5.7.2",
+            "type": "devDependency"
+          },
+          {
+            "name": "typescript-eslint",
+            "version": "^8.63.0",
+            "type": "devDependency"
+          },
+          {
+            "name": "vitest",
+            "version": "^4.1.10",
+            "type": "devDependency"
+          }
+        ],
+        "total": 11
+      },
+      "risks": {
+        "score": 95,
+        "risks": [
+          {
+            "id": "formatter",
+            "title": "Formatter Missing",
+            "description": "Code formatter configuration was not found.",
+            "level": "Low"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "48a3ab4f-964d-439e-8af5-cb6a88b0f864",
+    "createdAt": "2026-08-13T09:15:34.740Z",
+    "projectRoot": "D:\\ACKIOS",
+    "report": {
+      "summary": {
+        "overallScore": 98,
+        "technologies": 2,
+        "dependencies": 11,
+        "risks": 1,
+        "architecture": "Monorepo"
+      },
+      "technologies": [
+        {
+          "name": "TypeScript",
+          "category": "language",
+          "detected": true
+        },
+        {
+          "name": "Node.js",
+          "category": "runtime",
+          "detected": true
+        }
+      ],
+      "architecture": {
+        "architecture": "Monorepo",
+        "layers": [
+          "Presentation",
+          "Application",
+          "Domain",
+          "Infrastructure",
+          "Testing"
+        ],
+        "hasTests": true,
+        "hasLint": true,
+        "hasFormatter": false,
+        "score": 100,
+        "recommendations": [
+          {
+            "severity": "info",
+            "message": "Formatter configuration not found."
+          }
+        ]
+      },
+      "dependencies": {
+        "dependencies": [
+          {
+            "name": "chalk",
+            "version": "^5.3.0",
+            "type": "dependency"
+          },
+          {
+            "name": "commander",
+            "version": "^12.1.0",
+            "type": "dependency"
+          },
+          {
+            "name": "@eslint/js",
+            "version": "^10.0.1",
+            "type": "devDependency"
+          },
+          {
+            "name": "@types/node",
+            "version": "^22.10.2",
+            "type": "devDependency"
+          },
+          {
+            "name": "eslint",
+            "version": "^10.6.0",
+            "type": "devDependency"
+          },
+          {
+            "name": "globals",
+            "version": "^17.7.0",
+            "type": "devDependency"
+          },
+          {
+            "name": "tsx",
+            "version": "^4.19.2",
+            "type": "devDependency"
+          },
+          {
+            "name": "typedoc",
+            "version": "^0.28.20",
+            "type": "devDependency"
+          },
+          {
+            "name": "typescript",
+            "version": "^5.7.2",
+            "type": "devDependency"
+          },
+          {
+            "name": "typescript-eslint",
+            "version": "^8.63.0",
+            "type": "devDependency"
+          },
+          {
+            "name": "vitest",
+            "version": "^4.1.10",
+            "type": "devDependency"
+          }
+        ],
+        "total": 11
+      },
+      "risks": {
+        "score": 95,
+        "risks": [
+          {
+            "id": "formatter",
+            "title": "Formatter Missing",
+            "description": "Code formatter configuration was not found.",
+            "level": "Low"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "cd21fb93-5744-4300-a42f-bd2644cb0221",
+    "createdAt": "2026-08-13T09:15:43.928Z",
+    "projectRoot": "D:\\ACKIOS",
+    "report": {
+      "summary": {
+        "overallScore": 98,
+        "technologies": 2,
+        "dependencies": 11,
+        "risks": 1,
+        "architecture": "Monorepo"
+      },
+      "technologies": [
+        {
+          "name": "TypeScript",
+          "category": "language",
+          "detected": true
+        },
+        {
+          "name": "Node.js",
+          "category": "runtime",
+          "detected": true
+        }
+      ],
+      "architecture": {
+        "architecture": "Monorepo",
+        "layers": [
+          "Presentation",
+          "Application",
+          "Domain",
+          "Infrastructure",
+          "Testing"
+        ],
+        "hasTests": true,
+        "hasLint": true,
+        "hasFormatter": false,
+        "score": 100,
+        "recommendations": [
+          {
+            "severity": "info",
+            "message": "Formatter configuration not found."
+          }
+        ]
+      },
+      "dependencies": {
+        "dependencies": [
+          {
+            "name": "chalk",
+            "version": "^5.3.0",
+            "type": "dependency"
+          },
+          {
+            "name": "commander",
+            "version": "^12.1.0",
+            "type": "dependency"
+          },
+          {
+            "name": "@eslint/js",
+            "version": "^10.0.1",
+            "type": "devDependency"
+          },
+          {
+            "name": "@types/node",
+            "version": "^22.10.2",
+            "type": "devDependency"
+          },
+          {
+            "name": "eslint",
+            "version": "^10.6.0",
+            "type": "devDependency"
+          },
+          {
+            "name": "globals",
+            "version": "^17.7.0",
+            "type": "devDependency"
+          },
+          {
+            "name": "tsx",
+            "version": "^4.19.2",
+            "type": "devDependency"
+          },
+          {
+            "name": "typedoc",
+            "version": "^0.28.20",
+            "type": "devDependency"
+          },
+          {
+            "name": "typescript",
+            "version": "^5.7.2",
+            "type": "devDependency"
+          },
+          {
+            "name": "typescript-eslint",
+            "version": "^8.63.0",
+            "type": "devDependency"
+          },
+          {
+            "name": "vitest",
+            "version": "^4.1.10",
+            "type": "devDependency"
+          }
+        ],
+        "total": 11
+      },
+      "risks": {
+        "score": 95,
+        "risks": [
+          {
+            "id": "formatter",
+            "title": "Formatter Missing",
+            "description": "Code formatter configuration was not found.",
+            "level": "Low"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "b6b9455f-35a7-4db0-8a73-460a0a5d653d",
+    "createdAt": "2026-08-13T09:15:54.055Z",
+    "projectRoot": "D:\\ACKIOS",
+    "report": {
+      "summary": {
+        "overallScore": 98,
+        "technologies": 2,
+        "dependencies": 11,
+        "risks": 1,
+        "architecture": "Monorepo"
+      },
+      "technologies": [
+        {
+          "name": "TypeScript",
+          "category": "language",
+          "detected": true
+        },
+        {
+          "name": "Node.js",
+          "category": "runtime",
+          "detected": true
+        }
+      ],
+      "architecture": {
+        "architecture": "Monorepo",
+        "layers": [
+          "Presentation",
+          "Application",
+          "Domain",
+          "Infrastructure",
+          "Testing"
+        ],
+        "hasTests": true,
+        "hasLint": true,
+        "hasFormatter": false,
+        "score": 100,
+        "recommendations": [
+          {
+            "severity": "info",
+            "message": "Formatter configuration not found."
+          }
+        ]
+      },
+      "dependencies": {
+        "dependencies": [
+          {
+            "name": "chalk",
+            "version": "^5.3.0",
+            "type": "dependency"
+          },
+          {
+            "name": "commander",
+            "version": "^12.1.0",
+            "type": "dependency"
+          },
+          {
+            "name": "@eslint/js",
+            "version": "^10.0.1",
+            "type": "devDependency"
+          },
+          {
+            "name": "@types/node",
+            "version": "^22.10.2",
+            "type": "devDependency"
+          },
+          {
+            "name": "eslint",
+            "version": "^10.6.0",
+            "type": "devDependency"
+          },
+          {
+            "name": "globals",
+            "version": "^17.7.0",
+            "type": "devDependency"
+          },
+          {
+            "name": "tsx",
+            "version": "^4.19.2",
+            "type": "devDependency"
+          },
+          {
+            "name": "typedoc",
+            "version": "^0.28.20",
+            "type": "devDependency"
+          },
+          {
+            "name": "typescript",
+            "version": "^5.7.2",
+            "type": "devDependency"
+          },
+          {
+            "name": "typescript-eslint",
+            "version": "^8.63.0",
+            "type": "devDependency"
+          },
+          {
+            "name": "vitest",
+            "version": "^4.1.10",
+            "type": "devDependency"
+          }
+        ],
+        "total": 11
+      },
+      "risks": {
+        "score": 95,
+        "risks": [
+          {
+            "id": "formatter",
+            "title": "Formatter Missing",
+            "description": "Code formatter configuration was not found.",
+            "level": "Low"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "5428de10-073c-4198-8688-f1758611d820",
+    "createdAt": "2026-08-13T09:16:03.239Z",
+    "projectRoot": "D:\\ACKIOS",
+    "report": {
+      "summary": {
+        "overallScore": 98,
+        "technologies": 2,
+        "dependencies": 11,
+        "risks": 1,
+        "architecture": "Monorepo"
+      },
+      "technologies": [
+        {
+          "name": "TypeScript",
+          "category": "language",
+          "detected": true
+        },
+        {
+          "name": "Node.js",
+          "category": "runtime",
+          "detected": true
+        }
+      ],
+      "architecture": {
+        "architecture": "Monorepo",
+        "layers": [
+          "Presentation",
+          "Application",
+          "Domain",
+          "Infrastructure",
+          "Testing"
+        ],
+        "hasTests": true,
+        "hasLint": true,
+        "hasFormatter": false,
+        "score": 100,
+        "recommendations": [
+          {
+            "severity": "info",
+            "message": "Formatter configuration not found."
+          }
+        ]
+      },
+      "dependencies": {
+        "dependencies": [
+          {
+            "name": "chalk",
+            "version": "^5.3.0",
+            "type": "dependency"
+          },
+          {
+            "name": "commander",
+            "version": "^12.1.0",
+            "type": "dependency"
+          },
+          {
+            "name": "@eslint/js",
+            "version": "^10.0.1",
+            "type": "devDependency"
+          },
+          {
+            "name": "@types/node",
+            "version": "^22.10.2",
+            "type": "devDependency"
+          },
+          {
+            "name": "eslint",
+            "version": "^10.6.0",
+            "type": "devDependency"
+          },
+          {
+            "name": "globals",
+            "version": "^17.7.0",
+            "type": "devDependency"
+          },
+          {
+            "name": "tsx",
+            "version": "^4.19.2",
+            "type": "devDependency"
+          },
+          {
+            "name": "typedoc",
+            "version": "^0.28.20",
+            "type": "devDependency"
+          },
+          {
+            "name": "typescript",
+            "version": "^5.7.2",
+            "type": "devDependency"
+          },
+          {
+            "name": "typescript-eslint",
+            "version": "^8.63.0",
+            "type": "devDependency"
+          },
+          {
+            "name": "vitest",
+            "version": "^4.1.10",
+            "type": "devDependency"
+          }
+        ],
+        "total": 11
+      },
+      "risks": {
+        "score": 95,
+        "risks": [
+          {
+            "id": "formatter",
+            "title": "Formatter Missing",
+            "description": "Code formatter configuration was not found.",
+            "level": "Low"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "c5daec02-f9d1-4d67-9043-36edacbeba96",
+    "createdAt": "2026-08-13T10:10:31.059Z",
+    "projectRoot": "D:\\ACKIOS",
+    "report": {
+      "summary": {
+        "overallScore": 98,
+        "technologies": 2,
+        "dependencies": 11,
+        "risks": 1,
+        "architecture": "Monorepo"
+      },
+      "technologies": [
+        {
+          "name": "TypeScript",
+          "category": "language",
+          "detected": true
+        },
+        {
+          "name": "Node.js",
+          "category": "runtime",
+          "detected": true
+        }
+      ],
+      "architecture": {
+        "architecture": "Monorepo",
+        "layers": [
+          "Presentation",
+          "Application",
+          "Domain",
+          "Infrastructure",
+          "Testing"
+        ],
+        "hasTests": true,
+        "hasLint": true,
+        "hasFormatter": false,
+        "score": 100,
+        "recommendations": [
+          {
+            "severity": "info",
+            "message": "Formatter configuration not found."
+          }
+        ]
+      },
+      "dependencies": {
+        "dependencies": [
+          {
+            "name": "chalk",
+            "version": "^5.3.0",
+            "type": "dependency"
+          },
+          {
+            "name": "commander",
+            "version": "^12.1.0",
+            "type": "dependency"
+          },
+          {
+            "name": "@eslint/js",
+            "version": "^10.0.1",
+            "type": "devDependency"
+          },
+          {
+            "name": "@types/node",
+            "version": "^22.10.2",
+            "type": "devDependency"
+          },
+          {
+            "name": "eslint",
+            "version": "^10.6.0",
+            "type": "devDependency"
+          },
+          {
+            "name": "globals",
+            "version": "^17.7.0",
+            "type": "devDependency"
+          },
+          {
+            "name": "tsx",
+            "version": "^4.19.2",
+            "type": "devDependency"
+          },
+          {
+            "name": "typedoc",
+            "version": "^0.28.20",
+            "type": "devDependency"
+          },
+          {
+            "name": "typescript",
+            "version": "^5.7.2",
+            "type": "devDependency"
+          },
+          {
+            "name": "typescript-eslint",
+            "version": "^8.63.0",
+            "type": "devDependency"
+          },
+          {
+            "name": "vitest",
+            "version": "^4.1.10",
+            "type": "devDependency"
+          }
+        ],
+        "total": 11
+      },
+      "risks": {
+        "score": 95,
+        "risks": [
+          {
+            "id": "formatter",
+            "title": "Formatter Missing",
+            "description": "Code formatter configuration was not found.",
+            "level": "Low"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "04d53d74-208c-4330-af89-fa8d9b76ed22",
+    "createdAt": "2026-08-13T10:10:42.454Z",
+    "projectRoot": "D:\\ACKIOS",
+    "report": {
+      "summary": {
+        "overallScore": 98,
+        "technologies": 2,
+        "dependencies": 11,
+        "risks": 1,
+        "architecture": "Monorepo"
+      },
+      "technologies": [
+        {
+          "name": "TypeScript",
+          "category": "language",
+          "detected": true
+        },
+        {
+          "name": "Node.js",
+          "category": "runtime",
+          "detected": true
+        }
+      ],
+      "architecture": {
+        "architecture": "Monorepo",
+        "layers": [
+          "Presentation",
+          "Application",
+          "Domain",
+          "Infrastructure",
+          "Testing"
+        ],
+        "hasTests": true,
+        "hasLint": true,
+        "hasFormatter": false,
+        "score": 100,
+        "recommendations": [
+          {
+            "severity": "info",
+            "message": "Formatter configuration not found."
+          }
+        ]
+      },
+      "dependencies": {
+        "dependencies": [
+          {
+            "name": "chalk",
+            "version": "^5.3.0",
+            "type": "dependency"
+          },
+          {
+            "name": "commander",
+            "version": "^12.1.0",
+            "type": "dependency"
+          },
+          {
+            "name": "@eslint/js",
+            "version": "^10.0.1",
+            "type": "devDependency"
+          },
+          {
+            "name": "@types/node",
+            "version": "^22.10.2",
+            "type": "devDependency"
+          },
+          {
+            "name": "eslint",
+            "version": "^10.6.0",
+            "type": "devDependency"
+          },
+          {
+            "name": "globals",
+            "version": "^17.7.0",
+            "type": "devDependency"
+          },
+          {
+            "name": "tsx",
+            "version": "^4.19.2",
+            "type": "devDependency"
+          },
+          {
+            "name": "typedoc",
+            "version": "^0.28.20",
+            "type": "devDependency"
+          },
+          {
+            "name": "typescript",
+            "version": "^5.7.2",
+            "type": "devDependency"
+          },
+          {
+            "name": "typescript-eslint",
+            "version": "^8.63.0",
+            "type": "devDependency"
+          },
+          {
+            "name": "vitest",
+            "version": "^4.1.10",
+            "type": "devDependency"
+          }
+        ],
+        "total": 11
+      },
+      "risks": {
+        "score": 95,
+        "risks": [
+          {
+            "id": "formatter",
+            "title": "Formatter Missing",
+            "description": "Code formatter configuration was not found.",
+            "level": "Low"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "4aeb3acf-c2d1-4af0-9c3b-5e0b9c59e046",
+    "createdAt": "2026-08-13T10:10:55.632Z",
+    "projectRoot": "D:\\ACKIOS",
+    "report": {
+      "summary": {
+        "overallScore": 98,
+        "technologies": 2,
+        "dependencies": 11,
+        "risks": 1,
+        "architecture": "Monorepo"
+      },
+      "technologies": [
+        {
+          "name": "TypeScript",
+          "category": "language",
+          "detected": true
+        },
+        {
+          "name": "Node.js",
+          "category": "runtime",
+          "detected": true
+        }
+      ],
+      "architecture": {
+        "architecture": "Monorepo",
+        "layers": [
+          "Presentation",
+          "Application",
+          "Domain",
+          "Infrastructure",
+          "Testing"
+        ],
+        "hasTests": true,
+        "hasLint": true,
+        "hasFormatter": false,
+        "score": 100,
+        "recommendations": [
+          {
+            "severity": "info",
+            "message": "Formatter configuration not found."
+          }
+        ]
+      },
+      "dependencies": {
+        "dependencies": [
+          {
+            "name": "chalk",
+            "version": "^5.3.0",
+            "type": "dependency"
+          },
+          {
+            "name": "commander",
+            "version": "^12.1.0",
+            "type": "dependency"
+          },
+          {
+            "name": "@eslint/js",
+            "version": "^10.0.1",
+            "type": "devDependency"
+          },
+          {
+            "name": "@types/node",
+            "version": "^22.10.2",
+            "type": "devDependency"
+          },
+          {
+            "name": "eslint",
+            "version": "^10.6.0",
+            "type": "devDependency"
+          },
+          {
+            "name": "globals",
+            "version": "^17.7.0",
+            "type": "devDependency"
+          },
+          {
+            "name": "tsx",
+            "version": "^4.19.2",
+            "type": "devDependency"
+          },
+          {
+            "name": "typedoc",
+            "version": "^0.28.20",
+            "type": "devDependency"
+          },
+          {
+            "name": "typescript",
+            "version": "^5.7.2",
+            "type": "devDependency"
+          },
+          {
+            "name": "typescript-eslint",
+            "version": "^8.63.0",
+            "type": "devDependency"
+          },
+          {
+            "name": "vitest",
+            "version": "^4.1.10",
+            "type": "devDependency"
+          }
+        ],
+        "total": 11
+      },
+      "risks": {
+        "score": 95,
+        "risks": [
+          {
+            "id": "formatter",
+            "title": "Formatter Missing",
+            "description": "Code formatter configuration was not found.",
+            "level": "Low"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "21e1bb38-6e2d-438b-b119-1e2f93303722",
+    "createdAt": "2026-08-13T10:11:07.883Z",
+    "projectRoot": "D:\\ACKIOS",
+    "report": {
+      "summary": {
+        "overallScore": 98,
+        "technologies": 2,
+        "dependencies": 11,
+        "risks": 1,
+        "architecture": "Monorepo"
+      },
+      "technologies": [
+        {
+          "name": "TypeScript",
+          "category": "language",
+          "detected": true
+        },
+        {
+          "name": "Node.js",
+          "category": "runtime",
+          "detected": true
+        }
+      ],
+      "architecture": {
+        "architecture": "Monorepo",
+        "layers": [
+          "Presentation",
+          "Application",
+          "Domain",
+          "Infrastructure",
+          "Testing"
+        ],
+        "hasTests": true,
+        "hasLint": true,
+        "hasFormatter": false,
+        "score": 100,
+        "recommendations": [
+          {
+            "severity": "info",
+            "message": "Formatter configuration not found."
+          }
+        ]
+      },
+      "dependencies": {
+        "dependencies": [
+          {
+            "name": "chalk",
+            "version": "^5.3.0",
+            "type": "dependency"
+          },
+          {
+            "name": "commander",
+            "version": "^12.1.0",
+            "type": "dependency"
+          },
+          {
+            "name": "@eslint/js",
+            "version": "^10.0.1",
+            "type": "devDependency"
+          },
+          {
+            "name": "@types/node",
+            "version": "^22.10.2",
+            "type": "devDependency"
+          },
+          {
+            "name": "eslint",
+            "version": "^10.6.0",
+            "type": "devDependency"
+          },
+          {
+            "name": "globals",
+            "version": "^17.7.0",
+            "type": "devDependency"
+          },
+          {
+            "name": "tsx",
+            "version": "^4.19.2",
+            "type": "devDependency"
+          },
+          {
+            "name": "typedoc",
+            "version": "^0.28.20",
+            "type": "devDependency"
+          },
+          {
+            "name": "typescript",
+            "version": "^5.7.2",
+            "type": "devDependency"
+          },
+          {
+            "name": "typescript-eslint",
+            "version": "^8.63.0",
+            "type": "devDependency"
+          },
+          {
+            "name": "vitest",
+            "version": "^4.1.10",
+            "type": "devDependency"
+          }
+        ],
+        "total": 11
+      },
+      "risks": {
+        "score": 95,
+        "risks": [
+          {
+            "id": "formatter",
+            "title": "Formatter Missing",
+            "description": "Code formatter configuration was not found.",
+            "level": "Low"
+          }
+        ]
+      }
+    }
   }
 ]

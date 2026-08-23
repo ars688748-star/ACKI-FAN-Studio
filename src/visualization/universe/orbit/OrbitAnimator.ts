@@ -1,52 +1,66 @@
 export class OrbitAnimator {
 
-
-
-    private angle = 0;
-
-
+    private readonly angles =
+        new Map<string, number>();
 
     public update(
-
-        delta: number
-
+        id: string,
+        delta: number,
+        initialAngle: number = 0
     ): number {
 
+        let angle =
+            this.angles.get(id);
 
-        this.angle += delta;
+        if(angle === undefined){
 
-
-        if (
-
-            this.angle >
-
-            Math.PI * 2
-
-        ) {
-
-
-            this.angle -=
-
-                Math.PI * 2;
-
+            angle =
+                initialAngle;
 
         }
 
+        angle += delta;
 
-        return this.angle;
+        angle =
+            angle %
+            (Math.PI * 2);
 
+        this.angles.set(
+            id,
+            angle
+        );
+
+        return angle;
 
     }
 
+    public getAngle(
+        id: string
+    ): number {
 
-
-    public getAngle(): number {
-
-
-        return this.angle;
-
+        return (
+            this.angles.get(id) ??
+            0
+        );
 
     }
 
+    public reset(
+        id?: string
+    ): void {
+
+        if(id){
+
+            this.angles.delete(
+                id
+            );
+
+            return;
+
+        }
+
+        this.angles.clear();
+
+    }
 
 }

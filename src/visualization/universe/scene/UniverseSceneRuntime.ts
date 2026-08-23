@@ -4,7 +4,6 @@ import type { UniverseEvent } from "../events/UniverseEvent.js";
 
 import type { UniverseSceneState } from "./UniverseSceneState.js";
 
-
 import { UniverseController } from "../controller/UniverseController.js";
 
 import { CameraAutoFocusRuntime } from "../camera/focus/CameraAutoFocusRuntime.js";
@@ -14,15 +13,12 @@ import { CameraFocusExecutor } from "../camera/focus/CameraFocusExecutor.js";
 import { UniverseCameraController } from "../camera/UniverseCameraController.js";
 
 
-
 export class UniverseSceneRuntime {
-
 
 
     private readonly cameraController =
 
         new UniverseCameraController();
-
 
 
     private readonly focusRuntime =
@@ -38,20 +34,13 @@ export class UniverseSceneRuntime {
         );
 
 
-
-
-
     public constructor(
 
         private readonly controller:
 
             UniverseController
 
-
     ) {}
-
-
-
 
 
     public update(
@@ -61,8 +50,7 @@ export class UniverseSceneRuntime {
     ): UniverseSceneState {
 
 
-
-        const rendered =
+        const result =
 
             this.controller.update(
 
@@ -71,43 +59,45 @@ export class UniverseSceneRuntime {
             );
 
 
-
         return {
 
+            universe:
+
+                result.universe,
 
             renderedObjects:
 
-                rendered.length,
-
+                result.renderedObjects,
 
             updatedAt:
 
                 new Date()
 
-
         };
-
 
     }
 
 
+    public getUniverse(): Universe | undefined {
 
+        return this.controller.getCurrentUniverse();
+
+    }
 
 
     public processEvent(
 
         event: UniverseEvent
 
-    ): void {
+    ): Universe {
 
+        const updatedUniverse =
 
+            this.controller.dispatchEvent(
 
-        this.controller.dispatchEvent(
+                event
 
-            event
-
-        );
-
+            );
 
 
         this.focusRuntime.process(
@@ -117,7 +107,8 @@ export class UniverseSceneRuntime {
         );
 
 
-    }
+        return updatedUniverse;
 
+    }
 
 }

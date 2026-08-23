@@ -1,4 +1,4 @@
-import { promises as fs } from "node:fs";
+﻿import type { SourceFile } from "../../architecture/source/SourceFile.js";
 
 import { ArchitectureInspectionResult } from "../models/ArchitectureInspectionResult.js";
 import { AllowedNewTypes } from "../models/AllowedNewTypes.js";
@@ -7,7 +7,7 @@ import { ServiceTypes } from "../models/ServiceTypes.js";
 export class DirectNewAnalyzer {
 
     public async analyze(
-        files: string[],
+        sources: readonly SourceFile[],
         result: ArchitectureInspectionResult
     ): Promise<void> {
 
@@ -15,13 +15,12 @@ export class DirectNewAnalyzer {
         let services = 0;
         const violations = 0;
 
-        for (const file of files) {
-
-            const content =
-                await fs.readFile(file, "utf8");
+        for (const source of sources) {
 
             const matches =
-                content.match(/\bnew\s+([A-Z][A-Za-z0-9_]*)/g);
+                source.content.match(
+                    /\bnew\s+([A-Z][A-Za-z0-9_]*)/g
+                );
 
             if (!matches) {
                 continue;
@@ -30,7 +29,10 @@ export class DirectNewAnalyzer {
             for (const match of matches) {
 
                 const type =
-                    match.replace(/^new\s+/, "");
+                    match.replace(
+                        /^new\s+/,
+                        ""
+                    );
 
                 if (AllowedNewTypes.has(type)) {
                     continue;
@@ -48,7 +50,9 @@ export class DirectNewAnalyzer {
         }
 
         result.directNews =
-            infrastructure + services + violations;
+            infrastructure +
+            services +
+            violations;
 
         result.infrastructureNews =
             infrastructure;

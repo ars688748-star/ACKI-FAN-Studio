@@ -10,6 +10,8 @@ export class GalaxySceneRuntime {
 
     private scene?: GalaxyScene;
 
+    private visualScene?: GalaxyVisualScene;
+
 
     private readonly layout =
         new GalaxyLayoutEngine();
@@ -27,6 +29,17 @@ export class GalaxySceneRuntime {
 
         this.scene = scene;
 
+        const nodes =
+            this.layout.layout(
+                scene
+            );
+
+        this.visualScene =
+            this.renderer.render(
+                nodes,
+                scene.edges
+            );
+
     }
 
 
@@ -41,35 +54,9 @@ export class GalaxySceneRuntime {
 public render():
         GalaxyVisualScene | undefined {
 
-
-        if (!this.scene) {
-
-            return undefined;
-
-        }
-
-
-
-        const nodes =
-            this.layout.layout(
-                this.scene
-            );
-
-
-
-        return this.renderer.render(
-
-            nodes,
-
-            this.scene.edges
-
-        );
+        return this.visualScene;
 
     }
 
 
 }
-
-
-
-

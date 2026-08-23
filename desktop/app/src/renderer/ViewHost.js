@@ -4,7 +4,7 @@ import { WorkspaceView } from "./views/WorkspaceView.js";
 import { BrainView } from "./views/BrainView.js";
 import { KnowledgeView } from "./views/KnowledgeView.js";
 import { MemoryView } from "./views/MemoryView.js";
-import { GalaxyView } from "./views/GalaxyView.js";
+import { UniverseView } from "./views/UniverseView.js";
 import { SettingsView } from "./views/SettingsView.js";
 
 export class ViewHost {
@@ -19,10 +19,12 @@ export class ViewHost {
             brain: new BrainView(),
             knowledge: new KnowledgeView(),
             memory: new MemoryView(),
-            galaxy: new GalaxyView(),
+            universe: new UniverseView(),
             settings: new SettingsView()
 
         };
+
+        this.activeView = null;
 
     }
 
@@ -42,13 +44,24 @@ export class ViewHost {
 
         const view = this.get(name);
 
+        if (
+            this.activeView &&
+            this.activeView !== view &&
+            typeof this.activeView.stop === "function"
+        ) {
+
+            await this.activeView.stop();
+
+        }
+
         if (typeof view.mount === "function") {
 
             await view.mount();
 
         }
 
+        this.activeView = view;
+
     }
 
 }
-

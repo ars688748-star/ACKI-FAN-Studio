@@ -1,83 +1,68 @@
 import type { CelestialObject } from "../model/CelestialObject.js";
 
-
 export interface SatelliteRenderObject {
 
+    readonly id: string;
 
-    readonly id:
+    readonly type: "satellite";
 
-        string;
+    readonly position: {
+        x:number;
+        y:number;
+        z:number;
+    };
 
+    readonly health: string;
 
+    readonly severity?: string;
 
-    readonly type:
+    readonly activity?: number;
 
-        "satellite";
+    readonly pulse?: boolean;
 
+    readonly role?: string;
 
-
-    readonly position:
-
-        {
-
-            x:number;
-
-            y:number;
-
-            z:number;
-
-        };
-
-
-
-    readonly parentId?:
-
-        string;
-
-
+    readonly parentId?: string;
 
 }
 
-
-
 export class SatelliteRenderer {
 
-
-
     public render(
-
         object: CelestialObject
-
     ): SatelliteRenderObject {
-
 
         return {
 
-
             id:
-
                 object.id,
 
-
             type:
-
                 "satellite",
 
-
             position:
-
                 object.position,
 
+            health:
+                object.health,
+
+            severity:
+                object.severity,
+
+            activity:
+                object.activity,
+
+            pulse:
+                object.pulse,
+
+            role:
+                object.role,
 
             parentId:
-
                 object.parentId
-
 
         };
 
-
     }
-
 
 }

@@ -96,21 +96,20 @@ export class UniverseRuntimeKernel {
 
         return {
 
-
             running:
-
                 true,
 
-
             frame:
-
                 this.frame,
 
-
             updatedAt:
+                new Date(),
 
-                new Date()
+            universe:
+                scene.universe,
 
+            objects:
+                scene.renderedObjects
 
         };
 
@@ -125,8 +124,7 @@ export class UniverseRuntimeKernel {
 
         event: UniverseEvent
 
-    ): void {
-
+    ): Universe {
 
         this.scene.processEvent(
 
@@ -134,6 +132,18 @@ export class UniverseRuntimeKernel {
 
         );
 
+        const universe =
+            this.scene.getUniverse();
+
+        if(!universe){
+
+            throw new Error(
+                "UniverseRuntimeKernel has no current Universe after event."
+            );
+
+        }
+
+        return universe;
 
     }
 

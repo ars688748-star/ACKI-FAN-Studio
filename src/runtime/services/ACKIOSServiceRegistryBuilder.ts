@@ -8,6 +8,7 @@ import { Toolkit } from "../../Toolkit.js";
 import { BrainSystemBuilder } from "../../brain/integration/BrainSystemBuilder.js";
 import { ArchitectureAnalysisEngine } from "../../architecture/ArchitectureAnalysisEngine.js";
 import { ArchitectureGraphProvider } from "../../architecture/ArchitectureGraphProvider.js";
+import { ArchitecturePipeline } from "../../architecture/pipeline/ArchitecturePipeline.js";
 import { GalaxyArchitectureProviderBridge } from "../../visualization/GalaxyArchitectureProviderBridge.js";
 import { GalaxyVisualizationRuntime } from "../../visualization/galaxy/GalaxyVisualizationRuntime.js";
 import { AckiosUniverseRuntime } from "../../visualization/universe/kernel/AckiosUniverseRuntime.js";
@@ -106,32 +107,49 @@ export class ACKIOSServiceRegistryBuilder {
         )
 
     );
+        context.services.register(
+            "architecturePipeline",
+            new ArchitecturePipeline()
+        );
 
         context.services.register(
             "architectureEngine",
-            new ArchitectureAnalysisEngine()
+            new ArchitectureAnalysisEngine(
+                context.services.resolve<ArchitecturePipeline>(
+                    "architecturePipeline"
+                )
+            )
         );
 
         context.services.register(
             "architectureGraphProvider",
-            new ArchitectureGraphProvider()
+            new ArchitectureGraphProvider(
+                context.services.resolve<ArchitecturePipeline>(
+                    "architecturePipeline"
+                )
+            )
         );
-    context.services.register(
-        "galaxyArchitectureBridge",
-        new GalaxyArchitectureProviderBridge()
-    );
+
+        context.services.register(
+            "galaxyArchitectureBridge",
+            new GalaxyArchitectureProviderBridge(
+                context.services.resolve<ArchitectureGraphProvider>(
+                    "architectureGraphProvider"
+                )
+            )
+        );
+
+        context.services.register(
+            "galaxyVisualization",
+            new GalaxyVisualizationRuntime(
+                context.services.resolve<GalaxyArchitectureProviderBridge>(
+                    "galaxyArchitectureBridge"
+                )
+            )
+        );
 
 
-    context.services.register(
-        "galaxyVisualization",
-        new GalaxyVisualizationRuntime()
-    );
 
-
-    context.services.register(
-        "universeRuntime",
-        new AckiosUniverseRuntime()
-    );
 
 
     context.services.registerFactory(

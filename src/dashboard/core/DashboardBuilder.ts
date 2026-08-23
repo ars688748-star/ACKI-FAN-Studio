@@ -396,7 +396,9 @@ const visualizationService =
 
             galaxyVisualization,
 
-            universeRuntime
+            universeRuntime,
+
+            workspace
 
         );
 

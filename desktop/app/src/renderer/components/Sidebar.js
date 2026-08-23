@@ -34,8 +34,9 @@ ACKIOS
 💾 Memory
 </li>
 
-<li data-view="galaxy">
-🌌 Galaxy
+
+<li data-view="universe">
+🌌 Universe
 </li>
 
 <li data-view="settings">

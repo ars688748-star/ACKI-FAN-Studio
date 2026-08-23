@@ -26,13 +26,19 @@ describe("ArchitectureAnalyzer", () => {
         writeFileSync(join(workspace, "eslint.config.js"), "");
         writeFileSync(join(workspace, ".prettierrc"), "");
 
+        const scanner =
+            new StructureScanner();
+
+        const structure =
+            scanner.scan(workspace);
+
         const analyzer =
-            new ArchitectureAnalyzer(
-                new StructureScanner()
-            );
+            new ArchitectureAnalyzer();
 
         const report =
-            await analyzer.analyze(workspace);
+            analyzer.analyzeStructure(
+                structure
+            );
 
         expect(report.architecture)
             .not.toBe(ArchitectureType.Unknown);

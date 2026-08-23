@@ -1,4 +1,4 @@
-﻿import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "vitest";
 
 import { ArchitectureParser } from "../ArchitectureParser.js";
 
@@ -47,6 +47,48 @@ describe("ArchitectureParser", () => {
 
     });
 
+    it("preserves scanner directory nodes", () => {
+
+        const parser = new ArchitectureParser();
+
+        const model = parser.parse(
+            [
+                {
+                    path: "/src/index.ts",
+                    content: "export {};"
+                }
+            ],
+            [
+                "/src/index.ts"
+            ],
+            [
+                {
+                    name: "src",
+                    path: "/src",
+                    type: "directory"
+                },
+                {
+                    name: "index.ts",
+                    path: "/src/index.ts",
+                    type: "file"
+                }
+            ]
+        );
+
+        expect(model.nodes).toHaveLength(2);
+
+        expect(
+            model.nodes.filter(
+                node => node.type === "directory"
+            )
+        ).toHaveLength(1);
+
+        expect(
+            model.nodes.filter(
+                node => node.type === "file"
+            )
+        ).toHaveLength(1);
+
+    });
+
 });
-
-

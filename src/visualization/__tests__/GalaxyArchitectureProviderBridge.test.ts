@@ -1,6 +1,8 @@
 import { describe, expect, test } from "vitest";
 
 import { GalaxyArchitectureProviderBridge } from "../GalaxyArchitectureProviderBridge.js";
+import { ArchitectureGraphProvider } from "../../architecture/ArchitectureGraphProvider.js";
+import { ArchitecturePipeline } from "../../architecture/pipeline/ArchitecturePipeline.js";
 
 
 describe(
@@ -13,8 +15,18 @@ describe(
             async () => {
 
 
+                const pipeline =
+                    new ArchitecturePipeline();
+
+                const provider =
+                    new ArchitectureGraphProvider(
+                        pipeline
+                    );
+
                 const bridge =
-                    new GalaxyArchitectureProviderBridge();
+                    new GalaxyArchitectureProviderBridge(
+                        provider
+                    );
 
 
                 const graph =

@@ -8,6 +8,13 @@ type TechnologyReport = ReturnType<TechnologyDetector["detect"]>;
 
 export interface ProjectIntelligenceReport {
 
+    project: {
+        id: string;
+        name: string;
+        version: string;
+        root: string;
+    };
+
     summary: ProjectSummary;
 
     technologies: TechnologyReport;

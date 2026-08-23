@@ -26,6 +26,10 @@ import type { GalaxyRenderContext } from "./rendering/GalaxyRenderContext.js";
 
 
 export class GalaxyVisualizationRuntime {
+    public constructor(
+        public readonly architectureBridge: GalaxyArchitectureProviderBridge
+    ) {}
+
 
 
     public readonly events =
@@ -84,15 +88,7 @@ export class GalaxyVisualizationRuntime {
 
     public readonly sceneRuntime =
         new GalaxySceneRuntime();
-
-
-
-    public readonly architectureBridge =
-        new GalaxyArchitectureProviderBridge();
-
-
-
-    public readonly sceneBuilder =
+public readonly sceneBuilder =
         new GalaxySceneBuilder();
 
 
@@ -121,6 +117,8 @@ export class GalaxyVisualizationRuntime {
 
 
     private viewport?: GalaxyViewport;
+
+private fitPending: boolean = false;
 
 
 
@@ -194,51 +192,35 @@ export class GalaxyVisualizationRuntime {
 
 
 
-    public renderFrame(
-        scene: GalaxyScene
-    ): GalaxyRenderContext {
+public renderFrame(
+    scene: GalaxyScene
+): GalaxyRenderContext {
 
 
-        if (!this.viewport) {
+    if (!this.viewport) {
 
-            this.createViewport(
-                1920,
-                1080
-            );
+        this.createViewport(
+            1920,
+            1080
+        );
 
-        }
-
-
-
-        const visualScene =
-            this.sceneRuntime.render();
+    }
 
 
-        if (!visualScene) {
+    const visualScene =
+        this.sceneRuntime.render();
 
-            return this.frameRenderer.render(
 
-                scene,
-
-                {
-                    nodes: [],
-                    edges: []
-                },
-
-                this.camera.getState(),
-
-                this.viewport!
-
-            );
-
-        }
-
+    if (!visualScene) {
 
         return this.frameRenderer.render(
 
             scene,
 
-            visualScene,
+            {
+                nodes: [],
+                edges: []
+            },
 
             this.camera.getState(),
 
@@ -246,9 +228,53 @@ export class GalaxyVisualizationRuntime {
 
         );
 
+    }
+
+
+    if (this.fitPending && this.viewport) {
+
+        this.camera.fitScene(
+
+            visualScene.nodes.map(
+
+                visual => visual.source
+
+            ),
+
+            this.viewport.width,
+
+            this.viewport.height
+
+        );
+
+        this.viewport = {
+
+            ...this.viewport,
+
+            camera: this.camera.getState(),
+
+            zoom: this.camera.getState().zoom
+
+        };
+
+        this.fitPending = false;
 
     }
 
+
+    return this.frameRenderer.render(
+
+        scene,
+
+        visualScene,
+
+        this.camera.getState(),
+
+        this.viewport!
+
+    );
+
+}
 
 
     public selectNode(
@@ -417,6 +443,8 @@ export class GalaxyVisualizationRuntime {
             scene
 
         );
+
+    this.fitPending = true;
 
 
     }

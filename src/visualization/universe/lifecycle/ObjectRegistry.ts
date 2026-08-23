@@ -46,4 +46,18 @@ export class ObjectRegistry {
     }
 
 
+
+public remove(
+
+    id: string
+
+): void {
+
+    this.objects.delete(
+
+        id
+
+    );
+
+}
 }

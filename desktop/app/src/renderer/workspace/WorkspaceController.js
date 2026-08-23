@@ -10,17 +10,11 @@ export class WorkspaceController{
 
     static async initialize(){
 
-        if(this.initialized){
+    await MonacoHost.initialize();
 
-            return;
+    this.initialized = true;
 
-        }
-
-        await MonacoHost.initialize();
-
-        this.initialized = true;
-
-    }
+}
 
     static async open(path,text){
 
@@ -56,6 +50,10 @@ export class WorkspaceController{
         EditorHost.setContent(text);
 
         this.refreshEditor();
+
+        document.dispatchEvent(
+            new Event("workspace-refresh")
+        );
 
     }
     static refreshEditor(){
@@ -105,6 +103,18 @@ export class WorkspaceController{
 
         EditorHost.setDirty(false);
 
+        if(
+            window.ackios &&
+            window.ackios.universe &&
+            typeof window.ackios.universe.refreshProject === "function"
+        ){
+            await window.ackios.universe.refreshProject();
+
+            document.dispatchEvent(
+                new Event("universe-refresh")
+            );
+        }
+
     }
 
     static clear(){
@@ -139,20 +149,3 @@ export class WorkspaceController{
     }
 
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

@@ -1,12 +1,18 @@
-﻿import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "vitest";
 
 import { ArchitectureAnalysisEngine } from "../ArchitectureAnalysisEngine.js";
+import { ArchitecturePipeline } from "../pipeline/ArchitecturePipeline.js";
 
 describe("ArchitectureAnalysisEngine", () => {
 
     it("analyzes workspace structure", async () => {
 
-        const engine = new ArchitectureAnalysisEngine();
+        const pipeline = new ArchitecturePipeline();
+
+        const engine =
+            new ArchitectureAnalysisEngine(
+                pipeline
+            );
 
         const report = await engine.analyze("src");
 

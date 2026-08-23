@@ -38,11 +38,19 @@ export class UniverseTickEngine {
 
 
 
+        const elapsedMilliseconds =
+
+            now - this.lastTime;
+
+
+
         const delta =
 
-            (now - this.lastTime) /
+            elapsedMilliseconds > 0
 
-            1000;
+                ? elapsedMilliseconds / 1000
+
+                : 0.001;
 
 
 

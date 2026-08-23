@@ -75,13 +75,36 @@ export class FileSystemService {
 
     async readFile(path:string){
 
-        return await readFile(
+        const buffer =
+            await readFile(path);
 
-            path,
+        if(
+            buffer.length >= 2 &&
+            buffer[0] === 0xFF &&
+            buffer[1] === 0xFE
+        ){
 
-            "utf8"
+            return new TextDecoder(
+                "utf-16le"
+            ).decode(buffer);
 
-        );
+        }
+
+        if(
+            buffer.length >= 2 &&
+            buffer[0] === 0xFE &&
+            buffer[1] === 0xFF
+        ){
+
+            return new TextDecoder(
+                "utf-16be"
+            ).decode(buffer);
+
+        }
+
+        return new TextDecoder(
+            "utf-8"
+        ).decode(buffer);
 
     }
 

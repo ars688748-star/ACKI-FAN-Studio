@@ -58,7 +58,22 @@ export class UniverseLiveRuntime {
 
 
 
-    public reset(): void {
+    public processEvent(
+    event: Parameters<UniverseSimulationRuntime["processEvent"]>[0],
+    universe: Universe
+): Universe {
+
+    return this.simulation.processEvent(
+
+        event,
+
+        universe
+
+    );
+
+}
+
+public reset(): void {
 
 
         this.tickEngine.reset();

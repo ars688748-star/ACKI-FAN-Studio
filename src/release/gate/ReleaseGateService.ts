@@ -1,28 +1,15 @@
 import { ReleaseGateEngine } from "./ReleaseGateEngine.js";
 
-
 export class ReleaseGateService {
 
-
-
     public constructor(
+        private readonly engine: ReleaseGateEngine
+    ) {}
 
-        private readonly engine:
+    public async validate() {
 
-            ReleaseGateEngine
-
-    ){}
-
-
-
-
-    public validate(){
-
-
-        return this.engine.run();
-
+        return await this.engine.run();
 
     }
-
 
 }

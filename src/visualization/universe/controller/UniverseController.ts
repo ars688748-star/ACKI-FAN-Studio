@@ -2,12 +2,15 @@ import type { Universe } from "../model/Universe.js";
 
 import type { UniverseEvent } from "../events/UniverseEvent.js";
 
-
 import { UniverseLiveRuntime } from "../tick/UniverseLiveRuntime.js";
 
 
 
 export class UniverseController {
+
+
+
+    private currentUniverse?: Universe;
 
 
 
@@ -17,10 +20,7 @@ export class UniverseController {
 
             UniverseLiveRuntime
 
-
     ) {}
-
-
 
 
 
@@ -30,31 +30,74 @@ export class UniverseController {
 
     ) {
 
+        this.currentUniverse =
+            universe;
 
 
-        return this.liveRuntime.update(
+        const result =
 
-            universe
+            this.liveRuntime.update(
 
-        );
+                this.currentUniverse
 
+            );
+
+
+        this.currentUniverse =
+
+            result.universe;
+
+
+        return result;
 
     }
 
 
 
+    public getCurrentUniverse(): Universe | undefined {
+
+        return this.currentUniverse;
+
+    }
 
 
     public dispatchEvent(
 
         event: UniverseEvent
 
-    ): UniverseEvent {
+    ): Universe {
+
+        if(!this.currentUniverse){
+
+            throw new Error(
+
+                "UniverseController has no current Universe."
+
+            );
+
+        }
 
 
 
-        return event;
+        const updatedUniverse =
 
+            this.liveRuntime.processEvent(
+
+                event,
+
+                this.currentUniverse
+
+            );
+
+
+
+        this.currentUniverse =
+
+            updatedUniverse;
+
+
+
+        return updatedUniverse;
 
     }
 

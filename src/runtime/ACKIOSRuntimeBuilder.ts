@@ -31,20 +31,20 @@ export class ACKIOSRuntimeBuilder {
             this.serviceModules
         );
 
-        return new ACKIOSRuntime(
-            context,
-            this.modules,
-            this.serviceModules
+        const runtime =
+            new ACKIOSRuntime(
+                context,
+                this.modules,
+                this.serviceModules
+            );
+
+        context.services.register(
+            "ackiosRuntime",
+            runtime
         );
+
+        return runtime;
 
     }
 
 }
-
-
-
-
-
-
-
-

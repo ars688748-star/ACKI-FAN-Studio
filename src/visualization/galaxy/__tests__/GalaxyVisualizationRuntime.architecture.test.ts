@@ -1,6 +1,7 @@
 import { describe, expect, test } from "vitest";
 
 import { GalaxyVisualizationRuntime } from "../GalaxyVisualizationRuntime.js";
+import { GalaxyArchitectureProviderBridge } from "../../GalaxyArchitectureProviderBridge.js";
 
 
 describe(
@@ -13,12 +14,12 @@ describe(
             async () => {
 
 
-                const galaxy =
-                    new GalaxyVisualizationRuntime();
+                const architectureBridge =
+                    new GalaxyArchitectureProviderBridge(
+                        {} as any
+                    );
 
-
-
-                galaxy.architectureBridge.getGalaxyArchitectureGraph =
+                architectureBridge.getGalaxyArchitectureGraph =
                     async () => ({
 
                         nodes: [
@@ -40,6 +41,11 @@ describe(
                     } as any);
 
 
+
+                const galaxy =
+                    new GalaxyVisualizationRuntime(
+                        architectureBridge
+                    );
 
                 await galaxy.loadArchitecture(
                     "mock"

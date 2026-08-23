@@ -1,17 +1,21 @@
-export class ObjectRemover {
+import { ObjectRegistry } from "./ObjectRegistry.js";
 
+export class ObjectRemover {
 
     public remove(
 
-        id:string
+        registry: ObjectRegistry,
 
-    ) {
+        id: string
 
+    ): void {
 
-        return id;
+        registry.remove(
 
+            id
+
+        );
 
     }
-
 
 }

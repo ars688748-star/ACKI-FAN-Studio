@@ -1,83 +1,68 @@
 import type { CelestialObject } from "../model/CelestialObject.js";
 
-
 export interface CometRenderObject {
 
+    readonly id: string;
 
-    readonly id:
+    readonly type: "comet";
 
-        string;
+    readonly position: {
+        x:number;
+        y:number;
+        z:number;
+    };
 
+    readonly health: string;
 
+    readonly severity?: string;
 
-    readonly type:
+    readonly activity?: number;
 
-        "comet";
+    readonly pulse?: boolean;
 
+    readonly role?: string;
 
-
-    readonly position:
-
-        {
-
-            x:number;
-
-            y:number;
-
-            z:number;
-
-        };
-
-
-
-    readonly trail:
-
-        boolean;
-
-
+    readonly trail: boolean;
 
 }
 
-
-
 export class CometRenderer {
 
-
-
     public render(
-
         object: CelestialObject
-
     ): CometRenderObject {
-
 
         return {
 
-
             id:
-
                 object.id,
 
-
             type:
-
                 "comet",
 
-
             position:
-
                 object.position,
 
+            health:
+                object.health,
+
+            severity:
+                object.severity,
+
+            activity:
+                object.activity,
+
+            pulse:
+                object.pulse,
+
+            role:
+                object.role,
 
             trail:
-
                 true
-
 
         };
 
-
     }
-
 
 }

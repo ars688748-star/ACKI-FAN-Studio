@@ -33,9 +33,7 @@ body{
     background:#151515;
 }
 
-#galaxy{
-    background:#161616;
-}
+
 
 #statusbar{
     grid-column:1 / span 3;
@@ -92,9 +90,13 @@ body{
 }
 
 .workspace-layout{
-    flex:1;
+    flex:1 1 0;
     display:grid;
-    grid-template-columns:300px 1fr;
+    grid-template-columns:300px minmax(0,1fr);
+    width:100%;
+    min-width:0;
+    min-height:0;
+    height:auto;
     overflow:hidden;
 }
 
@@ -149,14 +151,97 @@ body{
 .editor-host{
     display:flex;
     flex-direction:column;
-    flex:1;
+    flex:1 1 0;
+    width:100%;
+    min-width:0;
+    min-height:0;
+    height:auto;
     overflow:hidden;
 }
 
 
-.editor-content{
+.editor-tabs{
+    display:flex;
+    align-items:stretch;
+    flex:0 0 38px;
+    width:100%;
+    min-width:0;
+    height:38px;
+    min-height:38px;
+    gap:1px;
+    background:#1d1d1d;
+    border-bottom:1px solid #303030;
+    overflow-x:auto;
+    overflow-y:hidden;
+    user-select:none;
+}
+
+.editor-tab{
+    position:relative;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    flex:0 0 auto;
+    min-width:120px;
+    max-width:260px;
+    height:38px;
+    box-sizing:border-box;
+    border:none;
+    border-right:1px solid #303030;
+    background:#252525;
+    color:#d6d6d6;
+    padding:0 10px 0 14px;
+    cursor:pointer;
+    white-space:nowrap;
+    user-select:none;
+}
+
+.editor-tab:hover{
+    background:#303030;
+}
+
+.editor-tab.active,
+.editor-tab[aria-selected="true"]{
+    background:#3b5cff;
+    color:#ffffff;
+}
+
+.editor-tab.dragging{
+    opacity:.45;
+}
+
+.editor-tab-label{
+    overflow:hidden;
+    text-overflow:ellipsis;
+    white-space:nowrap;
     flex:1;
+    min-width:0;
+}
+
+.editor-tab-close{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex:0 0 20px;
+    width:20px;
+    height:20px;
+    border-radius:4px;
+    color:inherit;
+    font-size:16px;
+    line-height:20px;
+    cursor:pointer;
+}
+
+.editor-tab-close:hover{
+    background:rgba(255,255,255,.18);
+}
+.editor-content{
+    display:flex;
+    flex:1 1 0;
+    width:100%;
+    min-width:0;
     min-height:0;
+    height:auto;
     overflow:hidden;
 }
 .editor-header{
@@ -325,50 +410,6 @@ body{
 }
 
 
-.editor-tabs{
-
-    display:flex;
-    gap:2px;
-
-    height:38px;
-
-    background:#1d1d1d;
-
-    border-bottom:1px solid #303030;
-
-    overflow-x:auto;
-
-}
-
-.editor-tab{
-
-    border:none;
-
-    background:#252525;
-
-    color:#d6d6d6;
-
-    padding:0 18px;
-
-    cursor:pointer;
-
-    white-space:nowrap;
-
-}
-
-.editor-tab:hover{
-
-    background:#303030;
-
-}
-
-.editor-tab.active{
-
-    background:#3b5cff;
-
-    color:white;
-
-}
 
 
 
@@ -379,16 +420,846 @@ body{
 
 
 .editor-content{
-    flex:1;
-    min-height:0;
+    display:flex;
+    flex:1 1 0;
     width:100%;
+    min-width:0;
+    min-height:0;
+    height:auto;
     overflow:hidden;
 }
 
 #editor{
-    flex:1;
+    flex:1 1 auto;
     width:100%;
     height:100%;
+    min-width:0;
+    min-height:0;
+    overflow:hidden;
 }
 
 
+
+.editor-tabs::-webkit-scrollbar{
+    height:6px;
+}
+
+.editor-tabs::-webkit-scrollbar-thumb{
+    background:#444;
+    border-radius:3px;
+}
+
+.workspace-layout{
+    flex:1 1 0;
+    display:grid;
+    grid-template-columns:300px minmax(0,1fr);
+    width:100%;
+    min-width:0;
+    min-height:0;
+    height:auto;
+    overflow:hidden;
+}
+
+.project-sidebar{
+    min-width:0;
+    min-height:0;
+    overflow:auto;
+    border-right:1px solid #333;
+    background:#181818;
+}
+
+.editor-column{
+    display:flex;
+    flex-direction:column;
+    min-width:0;
+    min-height:0;
+    width:100%;
+    height:100%;
+    overflow:hidden;
+}
+
+.editor-host{
+    display:flex;
+    flex-direction:column;
+    flex:1 1 0;
+    width:100%;
+    min-width:0;
+    min-height:0;
+    height:auto;
+    overflow:hidden;
+}
+
+.editor-content{
+    display:flex;
+    flex:1 1 0;
+    width:100%;
+    min-width:0;
+    min-height:0;
+    height:auto;
+    overflow:hidden;
+}
+
+#editor{
+    flex:1 1 auto;
+    width:100%;
+    height:100%;
+    min-width:0;
+    min-height:0;
+    overflow:hidden;
+}
+
+/* ACKIOS WORKSPACE GEOMETRY вЂ” FINAL */
+
+html,
+body,
+#app{
+    width:100%;
+    height:100%;
+    min-width:0;
+    min-height:0;
+    overflow:hidden;
+}
+
+.ackios-shell{
+    width:100%;
+    height:100%;
+    min-width:0;
+    min-height:0;
+    overflow:hidden;
+}
+
+#workspace{
+    min-width:0;
+    min-height:0;
+    width:100%;
+    height:100%;
+    overflow:hidden;
+}
+
+.workspace-view{
+    display:flex;
+    flex-direction:column;
+    width:100%;
+    height:100%;
+    min-width:0;
+    min-height:0;
+    overflow:hidden;
+}
+
+.workspace-toolbar{
+    flex:0 0 auto;
+}
+
+.workspace-info{
+    flex:0 0 auto;
+}
+
+.workspace-layout{
+    flex:1 1 0;
+    display:grid;
+    grid-template-columns:300px minmax(0,1fr);
+    width:100%;
+    min-width:0;
+    min-height:0;
+    height:auto;
+    overflow:hidden;
+}
+
+.project-sidebar{
+    min-width:0;
+    min-height:0;
+    width:100%;
+    height:100%;
+    overflow:auto;
+}
+
+.editor-column{
+    display:flex;
+    flex-direction:column;
+    flex:1 1 0;
+    width:100%;
+    min-width:0;
+    min-height:0;
+    height:100%;
+    overflow:hidden;
+}
+
+.editor-tabs{
+    flex:0 0 38px;
+    min-width:0;
+    min-height:38px;
+    width:100%;
+    overflow-x:auto;
+    overflow-y:hidden;
+}
+
+.editor-host{
+    display:flex;
+    flex-direction:column;
+    flex:1 1 0;
+    width:100%;
+    min-width:0;
+    min-height:0;
+    height:auto;
+    overflow:hidden;
+}
+
+.editor-header{
+    flex:0 0 36px;
+    min-height:36px;
+    width:100%;
+}
+
+.editor-content{
+    display:flex;
+    flex:1 1 0;
+    width:100%;
+    min-width:0;
+    min-height:0;
+    height:auto;
+    overflow:hidden;
+}
+
+#editor{
+    flex:1 1 auto;
+    width:100%;
+    height:100%;
+    min-width:0;
+    min-height:0;
+    overflow:hidden;
+}
+
+
+/* ACKIOS SCROLL MODEL вЂ” FINAL */
+
+html,
+body,
+#app{
+    width:100%;
+    height:100%;
+    min-width:0;
+    min-height:0;
+}
+
+.ackios-shell{
+    width:100%;
+    height:100%;
+    min-width:0;
+    min-height:0;
+    overflow:hidden;
+}
+
+#workspace{
+    min-width:0;
+    min-height:0;
+    width:100%;
+    height:100%;
+    overflow:auto;
+}
+
+/* Workspace owns its own internal geometry */
+#workspace:has(.workspace-layout){
+    overflow:hidden;
+}
+
+.workspace-view{
+    min-width:0;
+    min-height:100%;
+    width:100%;
+}
+
+/* Non-workspace views may scroll */
+#workspace:not(:has(.workspace-layout)){
+    overflow:auto;
+}
+
+
+/* ACKIOS WORKSPACE GEOMETRY вЂ” FINAL RUNTIME OVERRIDE */
+
+html,
+body,
+#app{
+    width:100%;
+    height:100%;
+    min-width:0;
+    min-height:0;
+    margin:0;
+}
+
+.ackios-shell{
+    width:100%;
+    height:100%;
+    min-width:0;
+    min-height:0;
+    overflow:hidden;
+}
+
+#workspace{
+    min-width:0;
+    min-height:0;
+    width:100%;
+    height:auto;
+    overflow:auto;
+}
+
+#workspace:has(.workspace-layout){
+    overflow:hidden;
+}
+
+.workspace-view{
+    display:flex;
+    flex-direction:column;
+    width:100%;
+    height:100%;
+    min-width:0;
+    min-height:0;
+    overflow:hidden;
+}
+
+.workspace-toolbar{
+    flex:0 0 auto;
+}
+
+.workspace-info{
+    flex:0 0 auto;
+}
+
+.workspace-layout{
+    flex:1 1 0;
+    display:grid;
+    grid-template-columns:300px minmax(0,1fr);
+    width:100%;
+    min-width:0;
+    min-height:0;
+    height:auto;
+    overflow:hidden;
+}
+
+.project-sidebar{
+    min-width:0;
+    min-height:0;
+    width:auto;
+    height:auto;
+    overflow:auto;
+    overscroll-behavior:contain;
+}
+
+.editor-column{
+    display:flex;
+    flex-direction:column;
+    flex:1 1 0;
+    min-width:0;
+    min-height:0;
+    width:auto;
+    height:auto;
+    overflow:hidden;
+}
+
+.editor-tabs{
+    flex:0 0 38px;
+    min-width:0;
+    width:100%;
+    overflow-x:auto;
+    overflow-y:hidden;
+}
+
+.editor-host{
+    display:flex;
+    flex-direction:column;
+    flex:1 1 0;
+    width:100%;
+    min-width:0;
+    min-height:0;
+    height:auto;
+    overflow:hidden;
+}
+
+.editor-content{
+    display:flex;
+    flex:1 1 0;
+    width:100%;
+    min-width:0;
+    min-height:0;
+    height:auto;
+    overflow:hidden;
+}
+
+#editor{
+    flex:1 1 auto;
+    width:100%;
+    height:100%;
+    min-width:0;
+    min-height:0;
+    overflow:hidden;
+}
+
+/* ACKIOS CLEAN WORKSPACE GEOMETRY */
+
+html,
+body,
+#app{
+    width:100%;
+    height:100%;
+    min-width:0;
+    min-height:0;
+}
+
+.ackios-shell{
+    display:grid;
+    grid-template-columns:260px minmax(0,1fr) 320px;
+    grid-template-rows:minmax(0,1fr) 36px;
+    width:100%;
+    height:100%;
+    min-width:0;
+    min-height:0;
+    overflow:hidden;
+}
+
+#workspace{
+    min-width:0;
+    min-height:0;
+    width:100%;
+    height:100%;
+    overflow:hidden;
+}
+
+.workspace-view{
+    display:flex;
+    flex-direction:column;
+    width:100%;
+    height:100%;
+    min-width:0;
+    min-height:0;
+    overflow:hidden;
+}
+
+.workspace-toolbar{
+    flex:0 0 auto;
+}
+
+.workspace-info{
+    flex:0 0 auto;
+}
+
+.workspace-layout{
+    flex:1 1 0;
+    display:grid;
+    grid-template-columns:300px minmax(0,1fr);
+    width:100%;
+    min-width:0;
+    min-height:0;
+    height:auto;
+    overflow:hidden;
+}
+
+.project-sidebar{
+    min-width:0;
+    min-height:0;
+    width:100%;
+    height:100%;
+    overflow:auto;
+    overscroll-behavior:contain;
+}
+
+.editor-column{
+    display:flex;
+    flex-direction:column;
+    flex:1 1 0;
+    width:100%;
+    height:100%;
+    min-width:0;
+    min-height:0;
+    overflow:hidden;
+}
+
+.editor-tabs{
+    flex:0 0 38px;
+    min-width:0;
+    min-height:38px;
+    width:100%;
+    overflow-x:auto;
+    overflow-y:hidden;
+}
+
+.editor-host{
+    display:flex;
+    flex-direction:column;
+    flex:1 1 0;
+    width:100%;
+    min-width:0;
+    min-height:0;
+    height:auto;
+    overflow:hidden;
+}
+
+.editor-header{
+    flex:0 0 36px;
+    height:36px;
+    min-height:36px;
+}
+
+.editor-content{
+    display:flex;
+    flex:1 1 0;
+    width:100%;
+    min-width:0;
+    min-height:0;
+    height:auto;
+    overflow:hidden;
+}
+
+#editor{
+    flex:1 1 auto;
+    width:100%;
+    height:100%;
+    min-width:0;
+    min-height:0;
+    overflow:hidden;
+}
+/* ACKIOS WORKSPACE SCROLL MODEL */
+
+html,
+body,
+#app{
+    width:100%;
+    height:100%;
+    min-width:0;
+    min-height:0;
+}
+
+.ackios-shell{
+    display:grid;
+    grid-template-columns:260px minmax(0,1fr) 320px;
+    grid-template-rows:minmax(0,1fr) 36px;
+    width:100%;
+    height:100%;
+    min-width:0;
+    min-height:0;
+    overflow:hidden;
+}
+
+#workspace{
+    min-width:0;
+    min-height:0;
+    width:100%;
+    height:100%;
+    overflow:auto;
+}
+
+.workspace-view{
+    display:flex;
+    flex-direction:column;
+    width:100%;
+    height:100%;
+    min-width:0;
+    min-height:0;
+}
+
+.workspace-toolbar{
+    flex:0 0 auto;
+}
+
+.workspace-info{
+    flex:0 0 auto;
+}
+
+.workspace-layout{
+    display:grid;
+    grid-template-columns:300px minmax(0,1fr);
+    flex:1 1 auto;
+    width:100%;
+    min-width:0;
+    min-height:0;
+    overflow:hidden;
+}
+
+.project-sidebar{
+    width:100%;
+    height:100%;
+    min-width:0;
+    min-height:0;
+    overflow:auto;
+    overscroll-behavior:contain;
+}
+
+.editor-column{
+    display:flex;
+    flex-direction:column;
+    width:100%;
+    height:100%;
+    min-width:0;
+    min-height:0;
+    overflow:hidden;
+}
+
+.editor-tabs{
+    flex:0 0 38px;
+    width:100%;
+    min-width:0;
+    min-height:38px;
+    overflow-x:auto;
+    overflow-y:hidden;
+}
+
+.editor-host{
+    display:flex;
+    flex-direction:column;
+    flex:1 1 auto;
+    width:100%;
+    height:auto;
+    min-width:0;
+    min-height:0;
+    overflow:hidden;
+}
+
+.editor-header{
+    flex:0 0 36px;
+    min-height:36px;
+    width:100%;
+}
+
+.editor-content{
+    display:flex;
+    flex:1 1 auto;
+    width:100%;
+    min-width:0;
+    min-height:0;
+    overflow:hidden;
+}
+
+#editor{
+    flex:1 1 auto;
+    width:100%;
+    height:100%;
+    min-width:0;
+    min-height:0;
+    overflow:hidden;
+}
+/* ============================================================
+   ACKIOS RELEASE 1.0 � ROOT GEOMETRY
+   ============================================================ */
+
+html,
+body,
+#app {
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    overflow: hidden;
+}
+
+#app {
+    overflow: hidden;
+}
+
+.layout {
+    display: grid;
+    grid-template-columns: 260px minmax(0, 1fr) 320px;
+    grid-template-rows: minmax(0, 1fr) 36px;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.ackios-shell {
+    display: contents;
+}
+
+#sidebar {
+    min-width: 0;
+    min-height: 0;
+    overflow: auto;
+}
+
+#workspace {
+    min-width: 0;
+    min-height: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+
+
+#statusbar {
+    grid-column: 1 / -1;
+    min-width: 0;
+}
+
+.workspace-view {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.workspace-layout {
+    flex: 1 1 0;
+    display: grid;
+    grid-template-columns: 300px minmax(0, 1fr);
+    width: 100%;
+    height: auto;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.project-sidebar {
+    min-width: 0;
+    min-height: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+}
+
+.editor-column {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+.editor-host,
+.editor-content {
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+}
+
+#editor {
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+}
+
+
+.galaxy-view {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.galaxy-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 24px;
+    flex: 0 0 auto;
+}
+
+.galaxy-header h1 {
+    margin: 0;
+}
+
+.galaxy-header p {
+    margin: 6px 0 0;
+    opacity: 0.65;
+}
+
+.galaxy-status {
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    opacity: 0.8;
+}
+
+.galaxy-stage {
+    position: relative;
+    flex: 1 1 auto;
+    min-height: 0;
+    margin: 0 18px 18px;
+    overflow: hidden;
+    border-radius: 14px;
+    border: 1px solid rgba(255,255,255,0.08);
+}
+
+.galaxy-canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.galaxy-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    opacity: 0.7;
+}
+
+.galaxy-overlay span {
+    padding: 10px 16px;
+    border-radius: 8px;
+    background: rgba(0,0,0,0.35);
+    font-size: 13px;
+}
+
+
+
+.universe-view {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.universe-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 24px;
+    flex: 0 0 auto;
+}
+
+.universe-status {
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    opacity: 0.8;
+}
+
+.universe-stage {
+    position: relative;
+    flex: 1 1 auto;
+    min-height: 0;
+    margin: 0 18px 18px;
+    overflow: hidden;
+    border-radius: 14px;
+    border: 1px solid rgba(255,255,255,0.08);
+}
+
+.universe-canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.universe-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    opacity: 0.7;
+}

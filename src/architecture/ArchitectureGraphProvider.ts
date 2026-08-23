@@ -6,8 +6,7 @@ export class ArchitectureGraphProvider {
 
     public constructor(
 
-        private readonly pipeline =
-            new ArchitecturePipeline()
+        private readonly pipeline: ArchitecturePipeline
 
     ) {}
 

@@ -1,25 +1,35 @@
+import { ReleaseGateEngine } from "./ReleaseGateEngine.js";
 import { ReleaseGateService } from "./ReleaseGateService.js";
 
-import { ReleaseGateEngine } from "./ReleaseGateEngine.js";
-
+import type { ServiceContainer } from "../../core/ServiceContainer.js";
+import type { ProcessRunner } from "../../infrastructure/ProcessRunner.js";
+import type { ACKIOSRuntime } from "../../runtime/ACKIOSRuntime.js";
 
 export class ReleaseGateFactory {
 
+    public static create(
+        container: ServiceContainer
+    ): ReleaseGateService {
 
+        const processRunner =
+            container.resolve<ProcessRunner>(
+                "processRunner"
+            );
 
-    public static create(){
-
+        const runtime =
+            container.resolve<ACKIOSRuntime>(
+                "ackiosRuntime"
+            );
 
         return new ReleaseGateService(
 
-
-            new ReleaseGateEngine()
-
+            new ReleaseGateEngine(
+                processRunner,
+                runtime
+            )
 
         );
 
-
     }
-
 
 }

@@ -10,3 +10,4 @@ export * from "./ProjectIntelligenceReport.js";
 export * from "./architecture/index.js";
 export * from "./risk/index.js";
 export * from "./dependency/index.js";
+export * from "./IStructureScanner.js";

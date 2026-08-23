@@ -5,7 +5,7 @@ import { ArchitectureAnalyzer } from "./ArchitectureAnalyzer.js";
 import { DependencyAnalyzer } from "./DependencyAnalyzer.js";
 import { ProjectIntelligenceReport } from "./ProjectIntelligenceReport.js";
 import { RiskAnalyzer } from "./RiskAnalyzer.js";
-import { StructureScanner } from "./StructureScanner.js";
+import type { IStructureScanner } from "./IStructureScanner.js";
 import { TechnologyDetector } from "./TechnologyDetector.js";
 import { JsonService } from "../services/JsonService.js";
 
@@ -16,19 +16,31 @@ export class ProjectIntelligenceEngine {
         private readonly architectureAnalyzer: ArchitectureAnalyzer,
         private readonly dependencyAnalyzer: DependencyAnalyzer,
         private readonly riskAnalyzer: RiskAnalyzer,
-        private readonly scanner: StructureScanner,
+        private readonly scanner: IStructureScanner,
         private readonly jsonService: JsonService
     ) {}
 
-    async analyze(workspace: string): Promise<ProjectIntelligenceReport> {
+    async analyze(
+        workspace: string
+    ): Promise<ProjectIntelligenceReport> {
 
-        const structure = this.scanner.scan(workspace);
+        const structure =
+            this.scanner.scan(
+                workspace
+            );
 
-        const packageJsonPath = join(workspace, "package.json");
+        const packageJsonPath =
+            join(
+                workspace,
+                "package.json"
+            );
 
-        const packageJson = existsSync(packageJsonPath)
-            ? this.jsonService.read<Record<string, unknown>>(packageJsonPath)
-            : {};
+        const packageJson =
+            existsSync(packageJsonPath)
+                ? this.jsonService.read<Record<string, unknown>>(
+                    packageJsonPath
+                )
+                : {};
 
         const technologies =
             this.technologyDetector.detect(
@@ -37,34 +49,79 @@ export class ProjectIntelligenceEngine {
             );
 
         const architecture =
-            await this.architectureAnalyzer.analyze(workspace);
+            this.architectureAnalyzer.analyzeStructure(
+                structure
+            );
 
         const dependencies =
-            this.dependencyAnalyzer.analyze(workspace);
+            this.dependencyAnalyzer.analyze(
+                workspace
+            );
 
         const risks =
-            this.riskAnalyzer.analyze(architecture);
+            this.riskAnalyzer.analyze(
+                architecture
+            );
 
         const summary = {
 
-            overallScore: Math.max(
-                0,
-                Math.round(
-                    (architecture.score + risks.score) / 2
-                )
-            ),
+            overallScore:
+                Math.max(
+                    0,
+                    Math.round(
+                        (
+                            architecture.score +
+                            risks.score
+                        ) / 2
+                    )
+                ),
 
-            technologies: technologies.length,
+            technologies:
+                technologies.length,
 
-            dependencies: dependencies.total,
+            dependencies:
+                dependencies.total,
 
-            risks: risks.risks.length,
+            risks:
+                risks.risks.length,
 
-            architecture: architecture.architecture
+            architecture:
+                architecture.architecture
 
         };
 
         return {
+
+            project: {
+                id:
+                    typeof packageJson.name === "string"
+                            ? packageJson.name
+                                .trim()
+                                .toLowerCase()
+                                .replace(/[^a-z0-9]+/g, "-")
+                                .replace(/^-+|-+$/g, "")
+                            : workspace
+                                .split(/[\\/]/)
+                                .filter(Boolean)
+                                .pop()
+                                ?.toLowerCase()
+                                .replace(/[^a-z0-9]+/g, "-")
+                                .replace(/^-+|-+$/g, "")
+                                ?? "unknown-project",
+
+                name:
+                    typeof packageJson.name === "string"
+                        ? packageJson.name
+                        : workspace.split(/[\\/]/).filter(Boolean).pop() ?? "Unknown Project",
+
+                version:
+                    typeof packageJson.version === "string"
+                        ? packageJson.version
+                        : "0.0.0",
+
+                root:
+                    workspace
+            },
 
             summary,
 
@@ -81,4 +138,3 @@ export class ProjectIntelligenceEngine {
     }
 
 }
-

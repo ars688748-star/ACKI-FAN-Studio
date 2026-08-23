@@ -5,7 +5,7 @@
     "root": "D:\\ACKI-FAN-Studio\\acki-fan-studio\\tools"
   },
   "environment": {
-    "nodeVersion": "v24.18.0",
+    "nodeVersion": ARSEN"v24.18.0",
     "platform": "win32",
     "hasGit": true,
     "hasTypeScript": true,

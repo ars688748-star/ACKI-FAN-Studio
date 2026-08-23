@@ -79,6 +79,114 @@ export class GalaxyCameraController {
 
     }
 
+    public fitScene(
+        nodes: readonly GalaxyNode[],
+        viewportWidth: number,
+        viewportHeight: number,
+        padding: number = 80
+    ): void {
+
+        if (!nodes.length) {
+            return;
+        }
+
+        const validNodes =
+            nodes.filter(
+                node =>
+                    Number.isFinite(node.position.x) &&
+                    Number.isFinite(node.position.y)
+            );
+
+        if (!validNodes.length) {
+            return;
+        }
+
+        const xs =
+            validNodes.map(
+                node => node.position.x
+            );
+
+        const ys =
+            validNodes.map(
+                node => node.position.y
+            );
+
+        const minX = Math.min(...xs);
+        const maxX = Math.max(...xs);
+        const minY = Math.min(...ys);
+        const maxY = Math.max(...ys);
+
+        const sceneWidth =
+            Math.max(
+                1,
+                maxX - minX
+            );
+
+        const sceneHeight =
+            Math.max(
+                1,
+                maxY - minY
+            );
+
+        const availableWidth =
+            Math.max(
+                1,
+                viewportWidth - padding * 2
+            );
+
+        const availableHeight =
+            Math.max(
+                1,
+                viewportHeight - padding * 2
+            );
+
+        const zoom =
+            Math.min(
+                availableWidth / sceneWidth,
+                availableHeight / sceneHeight
+            );
+
+        const centerX =
+            (minX + maxX) / 2;
+
+        const centerY =
+            (minY + maxY) / 2;
+
+        this.state = {
+
+            ...this.state,
+
+            position: {
+
+                ...this.state.position,
+
+                x: centerX,
+                y: centerY
+
+            },
+
+            target: {
+
+                ...this.state.target,
+
+                x: centerX,
+                y: centerY
+
+            },
+
+            zoom:
+                Math.max(
+                    0.05,
+                    Math.min(
+                        2,
+                        zoom
+                    )
+                )
+
+        };
+
+    }
+
 
 
     public reset(): void {

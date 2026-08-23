@@ -35,6 +35,18 @@ describe(
 
                 expect(
 
+                    result.delta
+
+                ).toBeGreaterThan(
+
+                    0
+
+                );
+
+
+
+                expect(
+
                     result.updatedAt
 
                 ).toBeInstanceOf(

@@ -1,39 +1,90 @@
 import { ObjectRegistry } from "./ObjectRegistry.js";
 
+import { ObjectRemover } from "./ObjectRemover.js";
+
+import type { Universe } from "../model/Universe.js";
+
+import type { CelestialObject } from "../model/CelestialObject.js";
 
 export class ObjectLifecycleManager {
+
+    private readonly remover =
+        new ObjectRemover();
 
 
     public constructor(
 
         private readonly registry:
-
             ObjectRegistry
-
 
     ) {}
 
 
-
     public register(
 
-        id:string,
+        universe: Universe,
 
-        object:unknown
+        object: CelestialObject
 
-    ) {
-
+    ): Universe {
 
         this.registry.add(
 
-            id,
+            object.id,
 
             object
 
         );
 
 
+        return {
+
+            ...universe,
+
+            objects: [
+
+                ...universe.objects,
+
+                object
+
+            ]
+
+        };
+
     }
 
+
+    public remove(
+
+        universe: Universe,
+
+        objectId: string
+
+    ): Universe {
+
+        this.remover.remove(
+
+            this.registry,
+            objectId
+
+        );
+
+
+        return {
+
+            ...universe,
+
+            objects:
+
+                universe.objects.filter(
+
+                    object =>
+                        object.id !== objectId
+
+                )
+
+        };
+
+    }
 
 }

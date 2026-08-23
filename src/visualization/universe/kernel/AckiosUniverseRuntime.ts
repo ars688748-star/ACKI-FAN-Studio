@@ -4,60 +4,66 @@ import { UniverseFactory } from "../intelligence/UniverseFactory.js";
 
 import type { Universe } from "../model/Universe.js";
 
+import type { ProjectIntelligenceEngine } from "../../../intelligence/ProjectIntelligenceEngine.js";
+
+import type { HealthEngineUniverseAdapter } from "../bridge/intelligence/sources/HealthEngineUniverseAdapter.js";
 
 export class AckiosUniverseRuntime {
-
 
     private readonly kernel =
         UniverseKernelFactory.create();
 
-
     private readonly universeFactory =
         new UniverseFactory();
 
+    public constructor(
+        private readonly intelligence:
+            ProjectIntelligenceEngine,
 
+        private readonly healthAdapter:
+            HealthEngineUniverseAdapter
+    ) {}
 
-    public createUniverse():
+    public async createUniverse():
+        Promise<Universe> {
 
-        Universe {
-
+        const runtimeState =
+            await this.healthAdapter.collect();
 
         return this.universeFactory.create(
-
             "ackios",
-
-            "ACKIOS Living System"
-
+            "ACKIOS Living System",
+            runtimeState
         );
-
 
     }
 
+    public async createProjectUniverse(
+        projectRoot: string
+    ): Promise<Universe> {
 
+        const report =
+            await this.intelligence.analyze(
+                projectRoot
+            );
+
+        return this.universeFactory.create(
+            report.project.id,
+            report.project.name,
+            undefined,
+            report
+        );
+
+    }
 
     public update(
-
-        universe?: Universe
-
+        universe: Universe
     ) {
 
-
-        const currentUniverse =
-
-            universe ??
-
-            this.createUniverse();
-
-
-
         return this.kernel.update(
-
-            currentUniverse
-
+            universe
         );
 
-
     }
-
 
 }

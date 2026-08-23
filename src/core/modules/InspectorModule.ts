@@ -2,6 +2,7 @@ import { IServiceModule } from "./IServiceModule.js";
 import { ServiceContainer } from "../ServiceContainer.js";
 
 import { ArchitectureInspector } from "../../inspector/services/ArchitectureInspector.js";
+import { SourceLoader } from "../../architecture/source/SourceLoader.js";
 import { PlatformScanner } from "../../platform/scanner/services/PlatformScanner.js";
 
 import { RuntimeAnalyzer } from "../../inspector/analyzers/RuntimeAnalyzer.js";
@@ -83,7 +84,9 @@ export class InspectorModule implements IServiceModule {
 
                 container.resolve<ArchitectureProviderPipeline>(
                     "architectureProviderPipeline"
-                )
+                ),
+
+                new SourceLoader()
 
             )
         );

@@ -1,4 +1,4 @@
-﻿import type { DependencyEdge } from "../graph/DependencyEdge.js";
+import type { DependencyEdge } from "../graph/DependencyEdge.js";
 import type { ArchitectureModel } from "../model/ArchitectureModel.js";
 import type { ArchitectureNode } from "../model/ArchitectureNode.js";
 import type { SourceFile } from "../source/SourceFile.js";
@@ -15,35 +15,59 @@ export class ArchitectureParser {
 
     public parse(
         files: SourceFile[],
-        availableFiles: string[] = []
+        availableFiles: string[] = [],
+        architectureNodes: readonly ArchitectureNode[] = []
     ): ArchitectureModel {
 
-        const nodes: ArchitectureNode[] = [];
+        const nodes: ArchitectureNode[] =
+            architectureNodes.length > 0
+                ? [...architectureNodes]
+                : [];
+
         const edges: DependencyEdge[] = [];
 
         const importRegex =
             /import\s+.*?\s+from\s+["'](.+?)["']/g;
 
-        for (const file of files) {
+        if (architectureNodes.length === 0) {
 
-            nodes.push({
-                name: file.path.split("/").pop() ?? file.path,
-                path: file.path,
-                type: "file"
-            });
+            for (const file of files) {
+
+                nodes.push({
+                    name:
+                        file.path
+                            .split("/")
+                            .pop() ??
+                        file.path,
+
+                    path: file.path,
+
+                    type: "file"
+                });
+
+            }
+
+        }
+
+        for (const file of files) {
 
             for (const match of file.content.matchAll(importRegex)) {
 
                 edges.push({
+
                     from: file.path,
-                    to: this.dependencyResolver.resolve(
-                        this.resolver.resolve(
-                            file.path,
-                            match[1]
+
+                    to:
+                        this.dependencyResolver.resolve(
+                            this.resolver.resolve(
+                                file.path,
+                                match[1]
+                            ),
+                            availableFiles
                         ),
-                        availableFiles
-                    ),
+
                     type: "import"
+
                 });
 
             }
@@ -51,17 +75,13 @@ export class ArchitectureParser {
         }
 
         return {
+
             nodes,
+
             edges
+
         };
 
     }
 
 }
-
-
-
-
-
-
-

@@ -1,116 +1,84 @@
 import type { CelestialObject } from "../model/CelestialObject.js";
 
-
 export interface MoonRenderObject {
 
+    readonly id: string;
 
-    readonly id:
+    readonly type: "moon";
 
-        string;
+    readonly position: {
+        x:number;
+        y:number;
+        z:number;
+    };
 
+    readonly scale: number;
 
+    readonly health: string;
 
-    readonly type:
+    readonly severity?: string;
 
-        "moon";
+    readonly activity?: number;
 
+    readonly pulse?: boolean;
 
+    readonly role?: string;
 
-    readonly position:
+    readonly parentId?: string;
 
-        {
-
-            x:number;
-
-            y:number;
-
-            z:number;
-
-        };
-
-
-
-    readonly scale:
-
-        number;
-
-
-
-    readonly parentId?:
-
-        string;
-
-
-
-    readonly orbit?:
-
-        {
-
-            radius:number;
-
-            angle:number;
-
-        };
-
+    readonly orbit?: {
+        radius:number;
+        angle:number;
+    };
 
 }
 
-
-
 export class MoonRenderer {
 
-
-
     public render(
-
         object: CelestialObject
-
     ): MoonRenderObject {
-
 
         return {
 
-
             id:
-
                 object.id,
 
-
             type:
-
                 "moon",
 
-
             position:
-
                 object.position,
 
-
             scale:
-
                 Math.max(
-
                     object.importance,
-
                     0.5
-
                 ),
 
+            health:
+                object.health,
+
+            severity:
+                object.severity,
+
+            activity:
+                object.activity,
+
+            pulse:
+                object.pulse,
+
+            role:
+                object.role,
 
             parentId:
-
                 object.parentId,
 
-
             orbit:
-
                 object.orbit
-
 
         };
 
-
     }
-
 
 }

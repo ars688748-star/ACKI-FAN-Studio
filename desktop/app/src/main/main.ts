@@ -4,6 +4,8 @@ import { DesktopApplication } from "./DesktopApplication.js";
 import { RuntimeIPC } from "./ipc/RuntimeIPC.js";
 import { WorkspaceIPC } from "./ipc/workspace/WorkspaceIPC.js";
 import { BrainIPC } from "./ipc/brain/BrainIPC.js";
+import { GalaxyIPC } from "./ipc/GalaxyIPC.js";
+import { UniverseIPC } from "./ipc/UniverseIPC.js";
 
 let mainWindow: BrowserWindow | null = null;
 
@@ -16,6 +18,21 @@ const brainIPC =
             .getApplicationHost()
             .getBrain()
     );
+
+const galaxyIPC =
+    new GalaxyIPC(
+        runtime
+            .getApplicationHost()
+            .getGalaxy()
+    );
+
+const universeIPC =
+    new UniverseIPC(
+        runtime
+            .getApplicationHost()
+            .getUniverse()
+    );
+
 
 async function createMainWindow(): Promise<void> {
 
@@ -81,6 +98,9 @@ app.whenReady().then(async () => {
     runtimeIPC.register();
     workspaceIPC.register();
     brainIPC.register();
+    galaxyIPC.register();
+    universeIPC.register();
+
 
     await createMainWindow();
 
@@ -105,7 +125,3 @@ app.on("window-all-closed", () => {
     }
 
 });
-
-
-
-

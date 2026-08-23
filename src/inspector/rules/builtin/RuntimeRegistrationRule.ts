@@ -36,6 +36,20 @@ implements IArchitectureRule{
         context:InspectionContext
     ):Promise<void>{
 
+        const sources =
+            context.sources ??
+            [];
+
+        const sourceMap =
+            new Map(
+                sources.map(
+                    source => [
+                        source.path,
+                        source.content
+                    ]
+                )
+            );
+
         for(const file of context.files){
 
             const kind =
@@ -46,7 +60,11 @@ implements IArchitectureRule{
             }
 
             const content =
-                await fs.readFile(file,"utf8");
+                sourceMap.get(file);
+
+            if(content === undefined){
+                continue;
+            }
 
             for(const type of this.scanner.scan(content)){
 

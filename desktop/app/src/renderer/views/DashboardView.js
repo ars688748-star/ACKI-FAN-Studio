@@ -20,7 +20,7 @@ export class DashboardView {
 
 <div class="card">
 <h2>Brain</h2>
-<p>${state.brain.running ? "🟢 Running" : "⚪ Stopped"}</p>
+<p>${state.brain.running ? "рџџў Running" : "вљЄ Stopped"}</p>
 </div>
 
 <div class="card">
@@ -44,8 +44,8 @@ export class DashboardView {
 </div>
 
 <div class="card">
-<h2>Galaxy</h2>
-<p>${state.galaxy}</p>
+<h2>Universe</h2>
+<p>${state.universe}</p>
 </div>
 
 ${new QuickActions().render()}
@@ -71,6 +71,3 @@ ${await new DiagnosticsCard().render()}
     }
 
 }
-
-
-

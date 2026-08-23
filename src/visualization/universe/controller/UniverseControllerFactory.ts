@@ -14,6 +14,9 @@ import { PlanetPulseAnimation } from "../animation/PlanetPulseAnimation.js";
 
 import { UniverseCameraController } from "../camera/UniverseCameraController.js";
 
+import { UniverseReactionFactory } from "../reaction/UniverseReactionFactory.js";
+import { UniverseActionFactory } from "../action/UniverseActionFactory.js";
+
 
 
 export class UniverseControllerFactory {
@@ -67,6 +70,16 @@ export class UniverseControllerFactory {
             new UniverseRenderer();
 
 
+        const reactionRuntime =
+
+            UniverseReactionFactory.create();
+
+
+        const actionRuntime =
+
+            UniverseActionFactory.create();
+
+
 
 
 
@@ -76,7 +89,11 @@ export class UniverseControllerFactory {
 
                 runtime,
 
-                renderer
+                renderer,
+
+                reactionRuntime,
+
+                actionRuntime
 
             );
 

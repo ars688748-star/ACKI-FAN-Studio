@@ -134,7 +134,7 @@ async function loadRecentProjects(){
             <div class="recent-project-card">
 
                 <h3>
-                    СЂСџвЂњРѓ ${project.name ?? project.path.split("\\").pop()}
+                    РЎР‚РЎСџРІР‚СљР С“ ${project.name ?? project.path.split("\\").pop()}
                 </h3>
 
                 <p>
@@ -249,6 +249,22 @@ async function loadWorkspace(path){
     WorkspaceState.setProject(path);
 
     WorkspaceView.setProject(path);
+
+if(
+    window.ackios &&
+    window.ackios.universe &&
+    window.ackios.universe.loadProject
+){
+
+    await window.ackios.universe.loadProject(
+        path
+    );
+
+    document.dispatchEvent(
+        new Event("universe-refresh")
+    );
+
+}
 
     const files =
         await listWorkspace(path);
@@ -381,54 +397,3 @@ document.addEventListener("keydown", async event=>{
     }
 
 });
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

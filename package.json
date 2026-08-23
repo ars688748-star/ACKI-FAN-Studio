@@ -1,6 +1,6 @@
 {
-    "name":  "@acki/toolkit",
-    "version":  "0.1.0",
+    "name":  "ackios",
+    "version":  "1.0.0",
     "description":  "ACKI Development Toolkit",
     "private":  true,
 
@@ -37,5 +37,4 @@
                             "vitest":  "^4.1.10"
                         }
 }
-
 
